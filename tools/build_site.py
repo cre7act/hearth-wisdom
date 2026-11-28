@@ -26,7 +26,11 @@ if (src / "img").exists():
 
 items = []
 for page in sorted(src.glob("*.html"), reverse=True):
-    shutil.copy(page, out / page.name)
+    # preview copies stay out of search results until the real blog publishes them
+    raw = page.read_text(encoding="utf-8")
+    if 'name="robots"' not in raw:
+        raw = raw.replace("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
+    (out / page.name).write_text(raw, encoding="utf-8")
     soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
     t = soup.select_one("h1.art-title")
     eb = soup.select_one(".art-eyebrow")
