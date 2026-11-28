@@ -4,7 +4,7 @@ Theme URI: https://example.com/hearth-wisdom
 Description: Hearth Wisdom blog — child theme of Twenty Twenty-Five. Wisdom for living in a money-driven world.
 Author: Soon
 Template: twentytwentyfive
-Version: 0.2.0
+Version: 0.3.0
 Requires at least: 6.7
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -579,3 +579,33 @@ body b { font-weight: 600; }
 	.hw-hero { padding-top: 1.8rem; background: linear-gradient(to bottom, var(--hw-band) 0, var(--hw-band) calc(100% - 4rem), var(--wp--preset--color--bg) calc(100% - 4rem)); }
 	.wp-block-group.hw-spectrum-row { flex-direction: column; gap: 0.4rem; }
 }
+
+/* ==========================================================
+   6. Type v3 — big, calm reading (reference: news article body)
+   one centered column 800px · body 18px phone / 20px desktop
+   line 1.9–2.0 · captions 15–16px grey · nothing under 14px.
+   Same scale as articles/*.html (tools/type_v3.css).
+   ========================================================== */
+body { font-size: 1.125rem; line-height: 1.9; }
+.wp-block-post-content > p { font-size: 1.125rem; line-height: 1.9; }
+@media (min-width: 768px) { .wp-block-post-content > p { font-size: 1.25rem; line-height: 2; } }
+
+.hw-hero .hw-title { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.22; }
+.wp-block-post-content h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1rem; }
+@media (min-width: 768px) { .wp-block-post-content h2 { font-size: 1.75rem; } }
+
+.hw-eyebrow, .hw-meta, .wp-block-group.hw-meta > *, .hw-label, .hw-scripture-ref, .hw-card-no,
+.hw-lesson-n, .hw-related-list em, .hw-tags a, .hw-spectrum-tag, .hw-sc-btn a { font-size: 0.875rem; }
+
+.hw-lead { font-size: 1.125rem; line-height: 1.85; padding: 1.3rem 1.5rem; }
+.hw-scripture-text { font-size: 1.375rem; line-height: 1.75; }
+@media (min-width: 768px) { .hw-lead { font-size: 1.1875rem; } .hw-scripture-text { font-size: 1.5rem; } }
+
+.hw-defn > .hw-defn-row, .hw-card-body > p, .hw-card-body > p.hw-result, .hw-badge, .hw-lesson-text,
+.hw-history-item, .hw-reflection-list li, .hw-related-list li, .hw-illust-desc, .hw-spectrum-desc { font-size: 1.0625rem; line-height: 1.75; }
+.hw-card-name, .hw-lesson-title, .hw-reflection-title, .hw-sc-name { font-size: 1.125rem; }
+.hw-sc-tag { font-size: 0.9375rem; }
+
+.wp-block-image.hw-figure figcaption, .hw-hero-figure figcaption { font-size: 0.9375rem; line-height: 1.6; color: var(--wp--preset--color--fg-muted); }
+@media (min-width: 768px) { .wp-block-image.hw-figure figcaption, .hw-hero-figure figcaption { font-size: 1rem; } }
+.hw-disclaimer, .hw-footer { font-size: 0.875rem; line-height: 1.7; }

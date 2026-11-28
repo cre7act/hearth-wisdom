@@ -360,6 +360,45 @@ h2::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radi
   .site-header .logo-text span { display: none; }
 }
 
+
+/* ==========================================================
+   Type v3 — big, calm reading (reference: news article body)
+   one centered column ~800px · body 18px phone / 20px desktop
+   line 1.9–2.0 · captions 15–16px grey · nothing under 13px
+   ========================================================== */
+:root { --read-w: 800px; --wide-w: 900px; }
+body { font-size: 1.125rem; }
+.body-text p { font-size: 1.125rem; line-height: 1.9; margin-bottom: 1.4em; }
+@media (min-width: 768px) { .body-text p { font-size: 1.25rem; line-height: 2; } }
+
+/* headings */
+.hero .art-title { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.22; }
+h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1rem; }
+@media (min-width: 768px) { h2 { font-size: 1.75rem; } }
+
+/* small text: 13–14px floor */
+.art-eyebrow, .hero .art-meta, .hero .art-meta span, .tag, .scripture-ref, .defn-label,
+.illust-label, .servant-no, .history-label, .related-label, .related-cat, .lesson-n,
+.series-card .sc-btn, .logo-text span, .site-nav a, .spectrum-label, .spectrum-tag { font-size: 0.875rem; }
+.hero .art-meta span { padding: 4px 12px; }
+
+/* lead + quotes */
+.lead-box { font-size: 1.125rem; line-height: 1.85; padding: 1.3rem 1.5rem; }
+.scripture .scripture-text, .closing-scripture .scripture-text { font-size: 1.375rem; line-height: 1.75; }
+@media (min-width: 768px) { .lead-box { font-size: 1.1875rem; } .scripture .scripture-text, .closing-scripture .scripture-text { font-size: 1.5rem; } }
+
+/* components: 17px body, 18px titles */
+.defn-row, .servant-body p, .servant-result, .servant-change, .lesson-text, .history-item,
+.reflection-q, .related-name, .illust-desc, .spectrum-desc { font-size: 1.0625rem; line-height: 1.75; }
+.servant-name, .lesson-title, .reflection-title { font-size: 1.125rem; }
+.series-card .sc-text b { font-size: 1.125rem; }
+.series-card .sc-text span { font-size: 0.9375rem; }
+
+/* captions + footer: grey, 15–16px, like the reference */
+.illust figcaption, .hero-figure figcaption { font-size: 0.9375rem; line-height: 1.6; color: var(--fg-muted); }
+@media (min-width: 768px) { .illust figcaption, .hero-figure figcaption { font-size: 1rem; } }
+.disclaimer { font-size: 0.875rem; line-height: 1.7; }
+.logo-text { font-size: 1.0625rem; }
 </style>
 </head>
 <body>

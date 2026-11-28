@@ -48,8 +48,8 @@ PR을 열면 설명란에 **Preview** 버튼이 자동으로 생깁니다. 누�
 
 ```
 theme/hearth-wisdom/     테마 (호스팅에 올라가는 유일한 폴더)
-  theme.json             토큰: 컬러·폰트·폭 (본문 620px / 넓은 요소 780px)
-  style.css              다크모드 + 레이아웃 v2 + 글 컴포넌트 (hw- 접두사)
+  theme.json             토큰: 컬러·폰트·폭 (본문 800px / 넓은 요소 900px)
+  style.css              다크모드 + 레이아웃 v2 + 글자 크기 v3 + 글 컴포넌트 (hw- 접두사)
   templates/single.html  어두운 상단 띠 → 대표 이미지 → 시리즈 카드 → 리드(요약) → 본문
   patterns/              글 컴포넌트 (성경 인용, 개념 박스, 세 갈래 카드, 스펙트럼, 교훈 …)
 articles/                완성된 아티클 페이지 (디자인 미리보기 · 샘플 글의 원본) + img/
