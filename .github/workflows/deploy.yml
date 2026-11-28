@@ -1,0 +1,45 @@
+name: Deploy theme to hosting
+
+# Runs when theme/ changes on main (= after a PR is merged), or by hand.
+# Uploads ONLY theme/hearth-wisdom to the hosting server over FTPS.
+# Posts are not touched — they live in the WordPress database.
+#
+# Off until hosting exists. To turn on (repo Settings):
+#   Secrets  FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+#            FTP_THEME_DIR   e.g. /public_html/wp-content/themes/hearth-wisdom/   (must end with /)
+#   Variables DEPLOY_ENABLED = true
+#             FTP_PROTOCOL   = ftps (default) or ftp
+
+on:
+  push:
+    branches: [main]
+    paths: ['theme/**']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ vars.DEPLOY_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check theme files
+        run: |
+          php -l theme/hearth-wisdom/functions.php
+          for f in theme/hearth-wisdom/patterns/*.php; do php -l "$f"; done
+          python3 -c "import json; json.load(open('theme/hearth-wisdom/theme.json'))"
+
+      - name: Upload theme
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ${{ vars.FTP_PROTOCOL || 'ftps' }}
+          local-dir: ./theme/hearth-wisdom/
+          server-dir: ${{ secrets.FTP_THEME_DIR }}

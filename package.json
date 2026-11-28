@@ -1,0 +1,12 @@
+{
+  "name": "hearth-wisdom",
+  "private": true,
+  "description": "Hearth Wisdom WordPress theme — local preview with WordPress Playground",
+  "scripts": {
+    "dev": "wp-playground-cli server --port=9400 --login --mount-dir ./theme/hearth-wisdom /wordpress/wp-content/themes/hearth-wisdom --mount-dir ./content /hw/content --mount-dir ./playground /hw/playground --blueprint=./playground/local.json"
+  },
+  "devDependencies": {
+    "@wp-playground/cli": "3.1.62"
+  },
+  "engines": { "node": ">=20.18" }
+}

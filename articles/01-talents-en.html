@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Parable of the Talents</title>
+<meta name="description" content="2,000 years before Wall Street, Jesus told a story about money and trust. It still contains the most honest lesson on stewardship, risk, and opportunity cost ever written.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+/* ── Token System ─────────────────────────────────────────────────────────── */
+:root {
+  --bg:           #FDFAF5;
+  --bg-card:      #FFFFFF;
+  --bg-scripture: #F5EFE2;
+  --bg-dark:      #1A1208;
+  --fg:           #1A1208;
+  --fg-sub:       #3D2B14;
+  --fg-muted:     #7A6648;
+  --border:       #E0D4BC;
+  --gold:         #B8860B;
+  --gold-light:   #D4A843;
+  --gold-pale:    #FAF2DC;
+  --green:        #2D5A27;
+  --green-bg:     #EBF5E9;
+  --red:          #7A2120;
+  --red-bg:       #FAEAEA;
+  --ink:          #4A3520;
+
+  --ff-display:   'Playfair Display', Georgia, serif;
+  --ff-body:      'Source Serif 4', Georgia, serif;
+  --ff-mono:      'JetBrains Mono', 'Courier New', monospace;
+
+  --max-w:        680px;
+  --gutter:       clamp(1rem, 5vw, 2.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:           #0F0B05;
+    --bg-card:      #1C1509;
+    --bg-scripture: #1F1A0E;
+    --fg:           #F0E8D5;
+    --fg-sub:       #C8B896;
+    --fg-muted:     #8A7558;
+    --border:       #332810;
+    --gold:         #D4A843;
+    --gold-light:   #E8C070;
+    --gold-pale:    #1F1A09;
+    --green:        #5CA856;
+    --green-bg:     #0D1F0C;
+    --red:          #D06060;
+    --red-bg:       #1A0A0A;
+    --ink:          #C8B896;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:           #0F0B05;
+  --bg-card:      #1C1509;
+  --bg-scripture: #1F1A0E;
+  --fg:           #F0E8D5;
+  --fg-sub:       #C8B896;
+  --fg-muted:     #8A7558;
+  --border:       #332810;
+  --gold:         #D4A843;
+  --gold-light:   #E8C070;
+  --gold-pale:    #1F1A09;
+  --green:        #5CA856;
+  --green-bg:     #0D1F0C;
+  --red:          #D06060;
+  --red-bg:       #1A0A0A;
+  --ink:          #C8B896;
+  color-scheme: dark;
+}
+
+/* ── Reset & Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ff-body);
+  font-size: clamp(1rem, 1.8vw, 1.075rem);
+  line-height: 1.8;
+  padding-inline: var(--gutter);
+  padding-block: 0;
+}
+
+/* ── Site Header ─────────────────────────────────────────────────────────── */
+.site-header {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  color: var(--fg);
+}
+.logo-icon {
+  width: 30px; height: 30px;
+  background: linear-gradient(135deg, var(--gold), #5C2E00);
+  border-radius: 8px;
+  display: grid; place-items: center;
+  font-size: 0.9rem;
+}
+.logo-text {
+  font-family: var(--ff-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+.logo-text span {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 400;
+  color: var(--fg-muted);
+  font-family: var(--ff-mono);
+  letter-spacing: 0.05em;
+}
+.site-nav {
+  display: flex;
+  gap: 1.3rem;
+  list-style: none;
+}
+.site-nav a {
+  font-size: 0.75rem;
+  color: var(--fg-muted);
+  text-decoration: none;
+  font-family: var(--ff-mono);
+  letter-spacing: 0.04em;
+}
+.site-nav a:hover { color: var(--gold); }
+
+/* ── Article Container ───────────────────────────────────────────────────── */
+article {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-block: 2.5rem 5rem;
+}
+
+/* ── Article Header ─────────────────────────────────────────────────────── */
+.art-eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.art-eyebrow::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+.art-title {
+  font-family: var(--ff-display);
+  font-size: clamp(1.9rem, 5vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: var(--fg);
+  margin-bottom: 0.7rem;
+  letter-spacing: -0.01em;
+}
+.art-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+.art-subtitle {
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  font-style: italic;
+  color: var(--fg-sub);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  font-weight: 300;
+}
+.art-meta {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  font-family: var(--ff-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: var(--fg-muted);
+  padding-bottom: 1.8rem;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 0;
+}
+.art-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+/* ── Body Text ───────────────────────────────────────────────────────────── */
+.body-text { margin-top: 1.8rem; }
+.body-text p {
+  color: var(--fg-sub);
+  margin-bottom: 1.3rem;
+  max-width: 62ch;
+}
+.body-text strong { color: var(--fg); font-weight: 600; }
+.body-text em { color: var(--ink); }
+
+h2 {
+  font-family: var(--ff-display);
+  font-size: clamp(1.2rem, 3vw, 1.55rem);
+  font-weight: 700;
+  color: var(--fg);
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  text-wrap: balance;
+  line-height: 1.3;
+}
+
+/* ── Scripture Block ─────────────────────────────────────────────────────── */
+.scripture {
+  background: var(--bg-scripture);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  padding: 1.4rem 1.6rem;
+  margin-block: 2rem;
+  position: relative;
+}
+.scripture::before {
+  content: '\201C';
+  position: absolute;
+  top: -0.3rem;
+  left: 1rem;
+  font-family: var(--ff-display);
+  font-size: 4rem;
+  color: var(--gold);
+  opacity: 0.25;
+  line-height: 1;
+}
+.scripture-text {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ink);
+  line-height: 1.85;
+  margin-bottom: 0.6rem;
+}
+.scripture-ref {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* ── Talent Definition Box ───────────────────────────────────────────────── */
+.defn-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.3rem 1.5rem;
+  margin-block: 1.8rem;
+}
+.defn-label {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.7rem;
+}
+.defn-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  padding-block: 0.45rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+.defn-row:last-child { border-bottom: none; }
+.defn-key {
+  font-weight: 600;
+  color: var(--fg);
+  min-width: 90px;
+  flex-shrink: 0;
+}
+.defn-val { color: var(--fg-sub); line-height: 1.5; }
+
+/* ── Illustration Slot ───────────────────────────────────────────────────── */
+.illust-slot {
+  border: 2px dashed var(--border);
+  border-radius: 14px;
+  padding: 1.8rem 1.5rem;
+  margin-block: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  background: linear-gradient(135deg, var(--gold-pale), var(--bg-scripture));
+}
+.illust-icon { font-size: 2rem; opacity: 0.5; }
+.illust-label {
+  font-family: var(--ff-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.7;
+}
+.illust-desc {
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+  font-style: italic;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ── Servant Cards ───────────────────────────────────────────────────────── */
+.servant-cards { display: flex; flex-direction: column; gap: 0.8rem; margin-block: 1.5rem 2.5rem; }
+.servant-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.servant-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+}
+.servant-no {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: var(--fg-muted);
+}
+.servant-name {
+  font-family: var(--ff-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  flex: 1;
+}
+.servant-change {
+  font-family: var(--ff-mono);
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+.servant-change.up   { background: var(--green-bg); color: var(--green); }
+.servant-change.flat { background: var(--red-bg);   color: var(--red);   }
+.servant-body { padding: 1rem 1.2rem; }
+.servant-body p {
+  font-size: 0.9rem;
+  color: var(--fg-sub);
+  line-height: 1.72;
+  margin-bottom: 0.6rem;
+}
+.servant-body p:last-child { margin-bottom: 0; }
+.servant-result {
+  font-size: 0.85rem;
+  font-style: italic;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  margin-top: 0.5rem;
+}
+.servant-result.ok  { background: var(--green-bg); color: var(--green); }
+.servant-result.bad { background: var(--red-bg);   color: var(--red);   }
+
+/* ── Lesson List ─────────────────────────────────────────────────────────── */
+.lessons { display: flex; flex-direction: column; gap: 0.6rem; margin-block: 1.2rem 2rem; }
+.lesson {
+  display: flex;
+  gap: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0;
+  padding: 1rem 1.2rem;
+}
+.lesson-n {
+  font-family: var(--ff-mono);
+  font-size: 0.72rem;
+  color: var(--gold-light);
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.lesson-title {
+  font-family: var(--ff-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 0.3rem;
+}
+.lesson-text { font-size: 0.87rem; color: var(--fg-sub); line-height: 1.7; }
+
+/* ── History Echoes ──────────────────────────────────────────────────────── */
+.history {
+  background: var(--bg-dark);
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin-block: 2rem;
+  color: #F0E8D5;
+}
+.history-label {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1rem;
+}
+.history-item {
+  display: flex;
+  gap: 0.8rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: rgba(240, 232, 213, 0.82);
+}
+.history-item:last-child { border-bottom: none; }
+.history-item::before {
+  content: '↳';
+  color: var(--gold-light);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.history-item strong { color: #F0E8D5; }
+
+/* ── Reflection ──────────────────────────────────────────────────────────── */
+.reflection {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  border-radius: 0 0 12px 12px;
+  padding: 1.3rem 1.5rem;
+  margin-block: 2rem;
+}
+.reflection-title {
+  font-family: var(--ff-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 0.9rem;
+}
+.reflection-q {
+  display: flex;
+  gap: 0.7rem;
+  padding-block: 0.55rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.87rem;
+  color: var(--fg-sub);
+  line-height: 1.6;
+}
+.reflection-q:last-child { border-bottom: none; }
+.reflection-q::before { content: '→'; color: var(--gold); flex-shrink: 0; }
+
+/* ── Closing Scripture ───────────────────────────────────────────────────── */
+.closing-scripture {
+  text-align: center;
+  padding: 2.2rem 1.5rem;
+  margin-block: 2rem;
+  border-block: 2px solid var(--border);
+}
+.closing-scripture .scripture-text {
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+}
+
+/* ── Related Posts ───────────────────────────────────────────────────────── */
+.related {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.2rem;
+  margin-block: 2rem;
+}
+.related-label {
+  font-family: var(--ff-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin-bottom: 0.8rem;
+}
+.related-item {
+  display: flex;
+  gap: 0.7rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--border);
+  text-decoration: none;
+}
+.related-item:last-child { border-bottom: none; }
+.related-item::before { content: '→'; color: var(--gold); flex-shrink: 0; }
+.related-name { font-size: 0.87rem; font-weight: 500; color: var(--fg); line-height: 1.4; }
+.related-cat { font-size: 0.65rem; color: var(--fg-muted); margin-top: 0.1rem; }
+
+/* ── Tags ────────────────────────────────────────────────────────────────── */
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+.tag {
+  font-family: var(--ff-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  background: var(--gold-pale);
+  color: var(--gold);
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+}
+
+/* ── Disclaimer ──────────────────────────────────────────────────────────── */
+.disclaimer {
+  font-size: 0.72rem;
+  color: var(--fg-muted);
+  line-height: 1.7;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .site-nav { display: none; }
+  .defn-key { min-width: 70px; }
+  .lesson { flex-direction: column; gap: 0.3rem; }
+  .history { border-radius: 10px; }
+}
+
+/* Illustration (filled) */
+.illust { margin: 2.2rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.illust img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); background: #fff; }
+.illust figcaption { font-size: 0.8rem; font-style: italic; line-height: 1.55; color: var(--fg-muted); text-align: center; padding: 0 0.5rem; }
+
+/* ==========================================================
+   Layout v2 — reference: news-magazine article (dark hero band,
+   centered headline, hero image over the band edge, narrow reading
+   column, lead box, centered pull quotes, quiet tags)
+   ========================================================== */
+:root {
+  --read-w: 620px;        /* reading column */
+  --wide-w: 780px;        /* hero image + inline figures */
+  --hero-bg: #1A1208;
+  --hero-fg: #F3ECDD;
+  --hero-sub: #B9A98A;
+  --chip-bg: rgba(243, 236, 221, 0.08);
+  --tag-bg: #F1ECE2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --hero-bg: #1C1509; --hero-fg: #F3ECDD; --hero-sub: #A8987A; --tag-bg: #1C1509; }
+}
+:root[data-theme="dark"] { --hero-bg: #1C1509; --hero-fg: #F3ECDD; --hero-sub: #A8987A; --tag-bg: #1C1509; }
+
+/* top bar + hero share one dark band, full bleed */
+.site-header, .hero {
+  margin-inline: calc(-1 * var(--gutter));
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  background: var(--hero-bg);
+}
+.site-header { max-width: none; border-bottom: 1px solid rgba(243,236,221,0.08); padding-block: 0.8rem; }
+.site-header > * { }
+.site-header .logo { color: var(--hero-fg); }
+.site-header .logo-text span { color: var(--hero-sub); }
+.site-header .site-nav { margin: 0; padding: 0; }
+.site-header .site-nav a { color: var(--hero-sub); }
+
+.hero {
+  padding-block: 2.6rem 0;
+  /* band ends halfway down the hero image */
+  background: linear-gradient(to bottom, var(--hero-bg) 0, var(--hero-bg) calc(100% - 7rem), var(--bg) calc(100% - 7rem));
+}
+.hero-inner { max-width: var(--read-w); margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; padding-bottom: 2rem; }
+.hero .art-eyebrow { color: var(--gold-light); margin: 0; justify-content: center; }
+.hero .art-eyebrow::before { display: none; }
+.hero .art-title { color: var(--hero-fg); margin: 0; font-size: clamp(1.6rem, 4.4vw, 2.3rem); line-height: 1.3; }
+.hero .art-title em { color: var(--gold-light); }
+html[lang="ko"] .hero .art-title em { font-style: normal; }
+.hero .art-meta { border: 0; padding: 0; color: var(--hero-sub); justify-content: center; gap: 0.5rem; }
+.hero .art-meta span {
+  background: var(--chip-bg); border: 1px solid rgba(243,236,221,0.14);
+  border-radius: 99px; padding: 3px 10px; letter-spacing: 0.02em;
+}
+.hero-figure { max-width: var(--wide-w); margin: 0 auto; }
+.hero-figure img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
+.hero-figure figcaption { font-size: 0.72rem; color: var(--fg-muted); margin-top: 0.5rem; text-align: left; }
+.hero .illust-slot { max-width: var(--wide-w); margin: 0 auto; background: var(--bg-card); }
+.hero.no-figure { background: var(--hero-bg); padding-bottom: 0.5rem; }
+
+/* reading column */
+article { max-width: var(--read-w); padding-block: 2rem 5rem; }
+.body-text { margin-top: 0; }
+.body-text p { max-width: none; font-size: 1rem; line-height: 1.95; }
+
+/* series card + lead box */
+.series-card {
+  display: flex; align-items: center; gap: 0.8rem;
+  border: 1px solid var(--border); background: var(--bg-card);
+  padding: 0.8rem 1rem; border-radius: 4px; margin-bottom: 1.4rem;
+  text-decoration: none; color: var(--fg);
+}
+.series-card .logo-icon { flex: none; }
+.series-card .sc-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.series-card .sc-text b { font-family: var(--ff-serif); font-size: 0.95rem; }
+.series-card .sc-text span { font-size: 0.74rem; color: var(--fg-muted); }
+.series-card .sc-btn {
+  flex: none; font-size: 0.72rem; font-weight: 700; padding: 5px 10px; border-radius: 4px;
+  background: var(--fg); color: var(--bg);
+}
+.lead-box {
+  border: 1px solid var(--border); padding: 1.1rem 1.25rem; margin-bottom: 2.2rem;
+  font-size: 0.9rem; line-height: 1.85; color: var(--fg-sub); background: var(--bg-card);
+}
+
+/* section headings: small and firm */
+h2 {
+  font-size: 1.12rem; margin-top: 2.8rem; margin-bottom: 0.9rem;
+  display: flex; align-items: baseline; gap: 0.55rem;
+}
+h2::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 2px; background: var(--gold); transform: translateY(-0.1rem); }
+
+/* scripture → centered pull quote */
+.scripture, .closing-scripture {
+  background: none; border: 0; border-radius: 0; text-align: center;
+  padding: 0.6rem 0.4rem; margin-block: 2.2rem;
+}
+.scripture::before, .closing-scripture::before { display: none; }
+.scripture .scripture-text, .closing-scripture .scripture-text {
+  font-family: var(--ff-serif); font-style: normal; font-size: 1.08rem; line-height: 1.85; color: var(--fg);
+}
+.scripture .scripture-ref, .closing-scripture .scripture-ref { margin-top: 0.6rem; color: var(--fg-muted); }
+.closing-scripture { border-block: 1px solid var(--border); padding-block: 1.8rem; }
+
+/* inline figures break out a little wider than the text */
+.body-text .illust, .body-text .illust-slot {
+  margin-inline: calc((var(--read-w) - min(var(--wide-w), 100vw - 2 * var(--gutter))) / 2);
+}
+@media (max-width: 820px) { .body-text .illust, .body-text .illust-slot { margin-inline: 0; } }
+.illust img { border-radius: 6px; }
+.illust figcaption { text-align: left; font-style: normal; font-size: 0.74rem; padding: 0; }
+
+/* tags: quiet grey pills */
+.tags .tag { background: var(--tag-bg); color: var(--fg-muted); border-color: var(--border); }
+
+@media (max-width: 520px) {
+  .hero { padding-block: 1.8rem 0; background: linear-gradient(to bottom, var(--hero-bg) 0, var(--hero-bg) calc(100% - 4rem), var(--bg) calc(100% - 4rem)); }
+  .hero-inner { padding-bottom: 1.4rem; }
+  .site-header .logo-text span { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ── Site Header ──────────────────────────────────────────────────────── -->
+<header class="site-header">
+  <a href="#" class="logo">
+    <div class="logo-icon">🔥</div>
+    <div class="logo-text">
+      Hearth Wisdom
+      <span>Wisdom for living in a money-driven world</span>
+    </div>
+  </a>
+  <nav aria-label="Site navigation">
+    <ul class="site-nav">
+      <li><a href="#">Wisdom</a></li>
+      <li><a href="#">History</a></li>
+      <li><a href="#">Families</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- ── Article ──────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="art-eyebrow">Ancient Wisdom · Matthew 25</div>
+    <h1 class="art-title">The Parable of the Talents:<br><em>History's Oldest Investing Lesson</em></h1>
+    <div class="art-meta">
+      <span>📅 October 2026</span>
+      <span>⏱ 4 min read</span>
+      <span>✝ Matthew 25:14–30</span>
+    </div>
+  </div>
+  <figure class="hero-figure">
+      <img src="img/01-1.webp" width="1360" height="896" alt="The master handing out talents to three servants — each according to his ability" fetchpriority="high">
+      <figcaption>The master handing out talents to three servants — each according to his ability</figcaption>
+    </figure>
+</section>
+
+<article>
+  <a href="#" class="series-card">
+    <span class="logo-icon">🔥</span>
+    <span class="sc-text"><b>Hearth Wisdom</b><span>Wisdom for living in a money-driven world</span></span>
+    <span class="sc-btn">+ Newsletter</span>
+  </a>
+  <div class="lead-box">Two thousand years before Wall Street, Jesus told a short story about three servants and their master's money. It's still the most honest lesson there is on stewardship, the cost of fear, and what to do with what we've been given.</div>
+
+
+  <div class="body-text">
+
+    <p>Long ago, a master was about to leave on a long trip. He called in three servants he trusted and handed each of them a large sum of money. No instructions. Just, in effect, "Take care of this."</p>
+
+    <p>Two thousand years later, that little story still says more about money and life than most textbooks. It's the Parable of the Talents.</p>
+
+    <div class="scripture">
+      <p class="scripture-text">"Again, it will be like a man going on a journey, who called his servants and entrusted his wealth to them. To one he gave five bags of gold, to another two bags, and to another one bag, each according to his ability. Then he went on his journey."</p>
+      <div class="scripture-ref">Matthew 25:14–15 · NIV</div>
+    </div>
+
+    <h2>So what was a talent?</h2>
+
+    <p>Today "talent" means a gift or skill. But in the original text, a talent was a unit of weight for gold or silver. (That's why the NIV says "bags of gold.") And it was a lot of money —</p>
+
+    <div class="defn-box">
+      <div class="defn-label">One talent, in first-century terms</div>
+      <div class="defn-row"><span class="defn-key">Weight</span><span class="defn-val">About 34 kg (75 lb) of silver</span></div>
+      <div class="defn-row"><span class="defn-key">In wages</span><span class="defn-val">Roughly 15–20 years of a laborer's pay</span></div>
+      <div class="defn-row"><span class="defn-key">Five talents</span><span class="defn-val">Close to a century of wages</span></div>
+      <div class="defn-row"><span class="defn-key">The point</span><span class="defn-val">This wasn't pocket change. It was serious trust.</span></div>
+    </div>
+
+    <p>Why did each servant get a different amount? The text says it simply: <strong>"each according to his ability."</strong> The master gave each one what he believed they could handle. And none of it was theirs. It was only entrusted to them for a while.</p>
+
+    
+
+    <h2>Three servants. Three choices. Three endings.</h2>
+
+    <div class="servant-cards">
+      <div class="servant-card">
+        <div class="servant-head">
+          <span class="servant-no">FIRST</span>
+          <span class="servant-name">The One Who Took a Risk</span>
+          <span class="servant-change up">5 → 10</span>
+        </div>
+        <div class="servant-body">
+          <p>He got five talents and <strong>"went at once and put his money to work."</strong> He didn't wait for the master to come back, and he didn't bury it. He went out, worked, and doubled it.</p>
+          <div class="servant-result ok">"Well done, good and faithful servant! You have been faithful with a few things; I will put you in charge of many things."</div>
+        </div>
+      </div>
+
+      <div class="servant-card">
+        <div class="servant-head">
+          <span class="servant-no">SECOND</span>
+          <span class="servant-name">The One Who Built Steadily</span>
+          <span class="servant-change up">2 → 4</span>
+        </div>
+        <div class="servant-body">
+          <p>He got two and doubled them too. Smaller numbers, but the master's praise was <strong>word for word the same</strong> as what he told the first servant. The reward didn't go to whoever made the most. It went to whoever did their best with what they had.</p>
+          <div class="servant-result ok">"Well done, good and faithful servant! You have been faithful with a few things; I will put you in charge of many things."</div>
+        </div>
+      </div>
+
+      <div class="servant-card">
+        <div class="servant-head">
+          <span class="servant-no">THIRD</span>
+          <span class="servant-name">The One Who Buried It</span>
+          <span class="servant-change flat">1 → 1</span>
+        </div>
+        <div class="servant-body">
+          <p>He dug a hole and hid his one talent. When the master returned, his explanation was short: <em>"I was afraid."</em> He handed back exactly what he'd been given. He didn't steal it, and he didn't lose it. So why was the master angry?</p>
+          <div class="servant-result bad">"You wicked, lazy servant!… You should have put my money on deposit with the bankers, so that when I returned I would have received it back with interest."</div>
+        </div>
+      </div>
+    </div>
+
+    <figure class="illust">
+      <img src="img/01-2.webp" width="1360" height="896" alt="The third servant burying his talent at night — trying not to lose anything, and losing everything" loading="lazy">
+      <figcaption>The third servant burying his talent at night — trying not to lose anything, and losing everything</figcaption>
+    </figure>
+
+    <h2>What the story is really saying</h2>
+
+    <p><strong>"I didn't do anything wrong. Why am I in trouble?" The third servant probably thought exactly that.</strong> The master saw it differently.</p>
+
+    <p>Even leaving the money with the bankers would have earned something, he said. Economists call this <strong>opportunity cost</strong>. Doing nothing is still a choice, and every choice has a price.</p>
+
+    <div class="scripture">
+      <p class="scripture-text">"For whoever has will be given more, and they will have an abundance. Whoever does not have, even what they have will be taken from them."</p>
+      <div class="scripture-ref">Matthew 25:29 · NIV</div>
+    </div>
+
+    <p>That can sound unfair at first. But centuries of economic history keep confirming it: <strong>growth compounds.</strong> What's put to work tends to grow. What's buried tends to shrink.</p>
+
+    <h2>Four lessons — then and now</h2>
+
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-n">01</div>
+        <div class="lesson-body">
+          <div class="lesson-title">We're stewards, not owners</div>
+          <div class="lesson-text">The talents never belonged to the servants. Once you see that, the question changes from "What do I want to do with my money?" to "How do I take good care of what I've been given?"</div>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-n">02</div>
+        <div class="lesson-body">
+          <div class="lesson-title">Fear is the enemy of faithfulness</div>
+          <div class="lesson-text">The third servant had one excuse: "I was afraid." Doing nothing out of fear isn't being careful. It's just being stuck.</div>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-n">03</div>
+        <div class="lesson-body">
+          <div class="lesson-title">Faithfulness is measured in proportion, not amount</div>
+          <div class="lesson-text">The servant who made five and the one who made two heard the same words. A bigger number didn't mean a better job. Doing your best with what you were given was the standard.</div>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-n">04</div>
+        <div class="lesson-body">
+          <div class="lesson-title">Doing nothing has a cost too</div>
+          <div class="lesson-text">"I haven't decided yet" is also a decision, and sometimes it's the most expensive one. Jesus told this story two thousand years before economists gave it a name.</div>
+        </div>
+      </div>
+    </div>
+
+    <figure class="illust">
+      <img src="img/01-3.webp" width="1360" height="896" alt="The Great Depression — people lining up outside a bank, then tucking cash under the mattress. Modern-day third servants." loading="lazy">
+      <figcaption>The Great Depression — people lining up outside a bank, then tucking cash under the mattress. Modern-day third servants.</figcaption>
+    </figure>
+
+    <h2>Echoes through history, seen from the time machine</h2>
+
+    <div class="history">
+      <div class="history-label">⏳ Where this story left its mark</div>
+      <div class="history-item"><span><strong>Where the word "talent" comes from.</strong> The English word <em>talent</em> started out as that unit of weight. Its modern meaning, a natural gift, grew out of this very parable. Whenever someone says "she's got real talent," they're quietly quoting a two-thousand-year-old story about stewardship.</span></div>
+      <div class="history-item"><span><strong>Every crisis has its third servants.</strong> During the Great Depression, people pulled cash out of banks and hid it at home. Businesses stopped investing, and governments cut spending. Fear froze everything, and the result was far worse than if more people had kept moving.</span></div>
+    </div>
+
+    <h2>The question this leaves us with</h2>
+
+    <p>In the end, this story isn't really about money. The talents are a doorway to a bigger question.</p>
+
+    <p><strong>What have you been given — and what are you doing with it?</strong></p>
+
+    <p>Time, relationships, skills, opportunities. They're all talents. Are we using them, or have we buried a few somewhere because we're afraid?</p>
+
+    <div class="reflection">
+      <div class="reflection-title">🕰 Questions to sit with</div>
+      <div class="reflection-q">Is there a talent you've buried out of fear? It might be money, or it might be time or a skill.</div>
+      <div class="reflection-q">Could "as long as I don't lose anything" be the very thing holding you back?</div>
+      <div class="reflection-q">Ten years from now, looking back at your time, money, relationships and gifts, how do you hope you'll have used them?</div>
+    </div>
+
+    <div class="closing-scripture">
+      <p class="scripture-text">"His master replied, 'Well done, good and faithful servant! You have been faithful with a few things; I will put you in charge of many things. Come and share your master's happiness!'"</p>
+      <div class="scripture-ref">Matthew 25:23 · NIV</div>
+    </div>
+
+    <div class="related">
+      <div class="related-label">📚 Keep reading</div>
+      <a href="#" class="related-item"><div><div class="related-name">The Borrower Is Slave to the Lender: What Debt Does to Freedom</div><div class="related-cat">Ancient Wisdom</div></div></a>
+      <a href="#" class="related-item"><div><div class="related-name">Whoever Serves Is the Greatest: The Oldest Rule in Business</div><div class="related-cat">Ancient Wisdom</div></div></a>
+      <a href="#" class="related-item"><div><div class="related-name">The Weight of Money: Light Money and Heavy Money</div><div class="related-cat">Ancient Wisdom · Coming soon</div></div></a>
+    </div>
+
+    <div class="tags">
+      <a href="#" class="tag">#ParableOfTheTalents</a>
+      <a href="#" class="tag">#Stewardship</a>
+      <a href="#" class="tag">#OpportunityCost</a>
+      <a href="#" class="tag">#BibleAndMoney</a>
+      <a href="#" class="tag">#EconomicHistory</a>
+    </div>
+
+    <p class="disclaimer">This blog explores economic history and timeless wisdom through the lens of ancient texts. It is not financial advice and does not recommend any company or security. Scripture quotations are from the NIV (New International Version) unless otherwise noted. Scripture taken from the Holy Bible, New International Version®, NIV® Copyright ©1973, 1978, 1984, 2011 by Biblica, Inc.® Used by permission. All rights reserved worldwide.</p>
+
+  </div>
+</article>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"landingPage": "/parable-of-the-talents/",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"steps": [
+		{ "step": "activateTheme", "themeFolderName": "hearth-wisdom" },
+		{ "step": "runPHP", "code": "<?php define( 'HW_CONTENT_DIR', '/hw/content' ); require '/hw/playground/import.php';" }
+	]
+}

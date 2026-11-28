@@ -1,0 +1,33 @@
+name: Preview (WordPress Playground)
+
+# Every pull request gets a "Preview" button in its description.
+# The button opens WordPress in the browser (phone too) with this PR's theme
+# and the sample post already in place. Nothing is installed anywhere.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build blueprint for this PR
+        id: bp
+        run: |
+          {
+            echo 'json<<BLUEPRINT_EOF'
+            python3 tools/make_blueprint.py "${{ github.event.pull_request.head.repo.full_name }}" "${{ github.event.pull_request.head.ref }}"
+            echo 'BLUEPRINT_EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: WordPress/action-wp-playground-pr-preview@v4
+        with:
+          blueprint: ${{ steps.bp.outputs.json }}
+          mode: append-to-description
+          github-token: ${{ secrets.GITHUB_TOKEN }}
