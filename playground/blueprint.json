@@ -1,0 +1,102 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/parable-of-the-talents/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "steps": [
+    {
+      "step": "login",
+      "username": "admin"
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/cre7act/hearth-wisdom",
+        "ref": "main",
+        "path": "theme/hearth-wisdom"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "mkdir",
+      "path": "/hw/content/media"
+    },
+    {
+      "step": "mkdir",
+      "path": "/hw/playground"
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/posts.json",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/posts.json"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/parable-of-the-talents.html",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/parable-of-the-talents.html"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/borrower-is-slave-to-the-lender.html",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/borrower-is-slave-to-the-lender.html"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/whoever-serves-is-the-greatest.html",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/whoever-serves-is-the-greatest.html"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/media/01-1.webp",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/media/01-1.webp"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/media/01-2.webp",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/media/01-2.webp"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/media/01-3.webp",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/media/01-3.webp"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/playground/import.php",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/playground/import.php"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php define( 'HW_CONTENT_DIR', '/hw/content' ); require '/hw/playground/import.php';"
+    }
+  ]
+}

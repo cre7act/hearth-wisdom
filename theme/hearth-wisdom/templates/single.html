@@ -1,0 +1,39 @@
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"header","align":"full","className":"hw-hero","layout":{"type":"constrained"}} -->
+<header class="wp-block-group alignfull hw-hero">
+	<!-- wp:group {"className":"hw-hero-inner","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group hw-hero-inner">
+		<!-- wp:post-terms {"term":"category","className":"hw-eyebrow"} /-->
+		<!-- wp:post-title {"level":1,"className":"hw-title"} /-->
+		<!-- wp:group {"className":"hw-meta","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center"}} -->
+		<div class="wp-block-group hw-meta">
+			<!-- wp:post-date /-->
+			<!-- wp:post-time-to-read /-->
+			<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"hw_verse"}}}},"className":"hw-verse"} -->
+			<p class="hw-verse"></p>
+			<!-- /wp:paragraph -->
+		</div>
+		<!-- /wp:group -->
+	</div>
+	<!-- /wp:group -->
+	<!-- wp:post-featured-image {"align":"wide","className":"hw-hero-figure"} /-->
+</header>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"2rem","bottom":"2rem"},"blockGap":"1.4rem"}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="padding-top:2rem;padding-bottom:2rem">
+	<!-- wp:pattern {"slug":"hearth-wisdom/series-card"} /-->
+	<!-- wp:post-excerpt {"className":"hw-lead","showMoreOnNewLine":false} /-->
+	<!-- wp:post-content {"align":"wide","layout":{"type":"constrained"}} /-->
+
+	<!-- wp:group {"style":{"spacing":{"margin":{"top":"2rem"}}},"layout":{"type":"constrained"}} -->
+	<div class="wp-block-group" style="margin-top:2rem">
+		<!-- wp:post-terms {"term":"post_tag","prefix":"","className":"hw-tags"} /-->
+		<!-- wp:pattern {"slug":"hearth-wisdom/disclaimer"} /-->
+	</div>
+	<!-- /wp:group -->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->
