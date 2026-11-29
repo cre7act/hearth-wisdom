@@ -36,8 +36,12 @@
       "Economic History"
     ],
     "date": "2026-11-16 09:00:00",
-    "featured": null,
-    "media": []
+    "featured": "02-1",
+    "media": [
+      "02-1",
+      "02-2",
+      "02-3"
+    ]
   },
   {
     "slug": "whoever-serves-is-the-greatest",
@@ -54,7 +58,11 @@
       "Generosity"
     ],
     "date": "2026-10-30 09:00:00",
-    "featured": null,
-    "media": []
+    "featured": "03-1",
+    "media": [
+      "03-1",
+      "03-2",
+      "03-3"
+    ]
   }
 ]

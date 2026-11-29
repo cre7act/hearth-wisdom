@@ -235,6 +235,10 @@ h2 {
 .servant-change.mid { background: var(--gold-pale); color: var(--gold); border: 1px solid var(--border); }
 .servant-result.mid { background: var(--gold-pale); color: var(--fg-sub); }
 
+.illust { margin: 2.2rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.illust img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); background: #fff; }
+.illust figcaption { font-size: 0.8rem; font-style: italic; line-height: 1.55; color: var(--fg-muted); text-align: center; padding: 0 0.5rem; }
+
 /* ==========================================================
    Layout v2 — reference: news-magazine article (dark hero band,
    centered headline, hero image over the band edge, narrow reading
@@ -420,11 +424,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       <span>✝ 마가복음 10:43–45 · 잠언 11:24–25</span>
     </div>
   </div>
-  <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">일러스트 ①</span>
-      <span class="illust-desc">예수님이 무릎을 꿇고 제자들의 발을 씻기는 장면 — 가장 높은 분이 가장 낮은 자리에</span>
-    </div>
+  <figure class="hero-figure">
+      <img src="img/03-1.webp" width="1360" height="907" alt="예수님이 무릎을 꿇고 제자의 발을 씻기는 장면" fetchpriority="high">
+      <figcaption>가장 높은 분이 가장 낮은 자리에 앉았어요</figcaption>
+    </figure>
 </section>
 
 <article>
@@ -501,11 +504,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       </div>
     </div>
 
-    <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">일러스트 ②</span>
-      <span class="illust-desc">작은 동네 가게 주인이 단골손님에게 웃으며 덤을 얹어주는 장면 — 계산대 너머로 오가는 신뢰</span>
-    </div>
+    <figure class="illust">
+      <img src="img/03-2.webp" width="1360" height="907" alt="동네 가게 주인이 단골손님의 봉지에 사과 한 알을 더 얹어주는 장면" loading="lazy">
+      <figcaption>사과 한 알의 덤이 다음 주에도 손님을 이 가게로 데려와요</figcaption>
+    </figure>
 
     <h2>이 말씀이 실제로 말하는 것</h2>
 
@@ -544,17 +546,16 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       </div>
     </div>
 
-    <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">일러스트 ③</span>
-      <span class="illust-desc">1982년, 약국 선반에서 타이레놀 병을 모두 거둬들이는 장면 — 손해를 감수하고 지킨 신뢰</span>
-    </div>
+    <figure class="illust">
+      <img src="img/03-3.webp" width="1360" height="907" alt="1982년 약국에서 약사들이 선반의 약병을 모두 내려 회수 상자에 담는 장면" loading="lazy">
+      <figcaption>1982년, 선반을 비운 대가로 신뢰를 지켰어요</figcaption>
+    </figure>
 
     <h2>타임머신으로 보는 역사적 울림</h2>
 
     <div class="history">
       <div class="history-label">⏳ 섬김이 경제 역사에 남긴 흔적</div>
-      <div class="history-item"><span><strong>1982년, 타이레놀 사건.</strong> 누군가 캡슐에 독극물을 넣어 7명이 숨졌어요. 회사 잘못이 아니었지만, 존슨앤드존슨은 약 3,100만 병을 전부 회수했습니다. 1억 달러가 넘는 손해였죠. <em>"첫 번째 책임은 제품을 쓰는 사람들, 마지막 책임은 주주"</em>이라는 1943년의 신조를 지킨 결정이었고, 1년 안에 타이레놀의 매출은 사건 전 수준으로 돌아왔습니다.</span></div>
+      <div class="history-item"><span><strong>1982년, 타이레놀 사건.</strong> 누군가 캡슐에 독극물을 넣어 7명이 숨졌어요. 회사 잘못이 아니었지만, 존슨앤드존슨은 약 3,100만 병을 전부 회수했습니다. 1억 달러가 넘는 손해였죠. <em>"첫 번째 책임은 제품을 쓰는 사람들, 마지막 책임은 주주"</em>라는 1943년의 신조를 지킨 결정이었고, 1년 안에 타이레놀의 매출은 사건 전 수준으로 돌아왔습니다.</span></div>
       <div class="history-item"><span><strong>1970년, "섬기는 리더십"이 생겼어요.</strong> AT&amp;T에서 40년 가까이 일한 로버트 그린리프가 『서번트 리더(The Servant as Leader)』를 썼습니다. "좋은 리더는 먼저 섬기는 사람이다." 마가복음의 말씀이 현대 경영학 이론이 된 순간이었죠.</span></div>
     </div>
 

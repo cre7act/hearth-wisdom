@@ -244,6 +244,10 @@ h2 {
   .history { border-radius: 10px; }
 }
 
+.illust { margin: 2.2rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.illust img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); background: #fff; }
+.illust figcaption { font-size: 0.8rem; font-style: italic; line-height: 1.55; color: var(--fg-muted); text-align: center; padding: 0 0.5rem; }
+
 /* ==========================================================
    Layout v2 — reference: news-magazine article (dark hero band,
    centered headline, hero image over the band edge, narrow reading
@@ -431,11 +435,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       <span>✝ Proverbs 22:7</span>
     </div>
   </div>
-  <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">Illustration ①</span>
-      <span class="illust-desc">An ancient scene: a borrower bowing before the lender's ledger — the weight of obligation, drawn with quiet dignity</span>
-    </div>
+  <figure class="hero-figure">
+      <img src="img/02-1.webp" width="1360" height="712" alt="An ancient scene: a borrower standing with head bowed before the lender writing in his ledger" fetchpriority="high">
+      <figcaption>The moment your name goes into the ledger, part of your choices goes with it</figcaption>
+    </figure>
 </section>
 
 <article>
@@ -490,11 +493,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 
     <p>Solomon wasn't writing a personal finance guide. But his warning lands squarely on that third kind: trading tomorrow's freedom for today's comfort.</p>
 
-    <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">Illustration ②</span>
-      <span class="illust-desc">Three paths: one climbing (productive), one flat (neutral), one spiraling down (consuming)</span>
-    </div>
+    <figure class="illust">
+      <img src="img/02-2.webp" width="1360" height="907" alt="A road splitting three ways: uphill, level, and a path spiraling down into a pit" loading="lazy">
+      <figcaption>Same borrowing, three very different roads</figcaption>
+    </figure>
 
     <h2>Three lessons — then and now</h2>
 
@@ -522,11 +524,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       </div>
     </div>
 
-    <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">Illustration ③</span>
-      <span class="illust-desc">A timeline from 1920s margin buying to the 2008 housing crash — what happens when a whole society forgets Proverbs 22:7</span>
-    </div>
+    <figure class="illust">
+      <img src="img/02-3.webp" width="1360" height="463" alt="A 1920s Wall Street ticker tape unspooling all the way to a 2008 foreclosure sign" loading="lazy">
+      <figcaption>From 1929 margin buying to 2008 foreclosures — when debt piles up everywhere at once, a whole economy gets tied down</figcaption>
+    </figure>
 
     <h2>Echoes through history, seen from the time machine</h2>
 

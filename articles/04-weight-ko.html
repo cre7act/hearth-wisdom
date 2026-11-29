@@ -235,6 +235,10 @@ h2 {
 .servant-change.mid { background: var(--gold-pale); color: var(--gold); border: 1px solid var(--border); }
 .servant-result.mid { background: var(--gold-pale); color: var(--fg-sub); }
 
+.illust { margin: 2.2rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.illust img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); background: #fff; }
+.illust figcaption { font-size: 0.8rem; font-style: italic; line-height: 1.55; color: var(--fg-muted); text-align: center; padding: 0 0.5rem; }
+
 /* ==========================================================
    Layout v2 — reference: news-magazine article (dark hero band,
    centered headline, hero image over the band edge, narrow reading
@@ -419,11 +423,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       <span>✝ 잠언 13:11 · 잠언 23:5</span>
     </div>
   </div>
-  <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">일러스트 ①</span>
-      <span class="illust-desc">아이가 첫 아르바이트 월급 봉투를 두 손으로 꼭 쥐고 있고, 그 옆으로 지폐 몇 장이 바람에 날아가는 장면</span>
-    </div>
+  <figure class="hero-figure">
+      <img src="img/04-1.webp" width="1360" height="907" alt="첫 월급 봉투를 두 손으로 쥔 청년 옆으로 지폐 몇 장이 바람에 날아가는 장면" fetchpriority="high">
+      <figcaption>처음 번 돈은 두 손으로 쥐고, 쉽게 온 돈은 바람에 날아가요</figcaption>
+    </figure>
 </section>
 
 <article>
@@ -500,11 +503,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       </div>
     </div>
 
-    <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">일러스트 ②</span>
-      <span class="illust-desc">저울 한쪽엔 깃털처럼 떠오르는 지폐 뭉치, 다른 쪽엔 땀방울 묻은 동전 몇 개 — 동전 쪽으로 기울어진 저울</span>
-    </div>
+    <figure class="illust">
+      <img src="img/04-2.webp" width="1360" height="907" alt="날아가는 지폐 뭉치와, 땀방울 묻은 동전 쪽으로 기운 저울" loading="lazy">
+      <figcaption>가벼운 돈은 떠오르고, 땀 묻은 동전은 저울을 기울여요</figcaption>
+    </figure>
 
     <h2>이 말씀이 실제로 말하는 것</h2>
 
@@ -550,11 +552,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       </div>
     </div>
 
-    <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">일러스트 ③</span>
-      <span class="illust-desc">1720년 런던, 남해회사 주식을 사려고 몰려든 사람들 사이에서 홀로 생각에 잠긴 뉴턴</span>
-    </div>
+    <figure class="illust">
+      <img src="img/04-3.webp" width="1360" height="907" alt="1720년 런던, 남해회사 앞에 몰려든 군중 사이에서 생각에 잠긴 뉴턴" loading="lazy">
+      <figcaption>1720년 런던, 남해회사 열풍 앞에서 망설이는 뉴턴. 그도 결국 이 줄에 섰어요</figcaption>
+    </figure>
 
     <h2>타임머신으로 보는 역사적 울림</h2>
 
