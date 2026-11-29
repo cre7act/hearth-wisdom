@@ -238,6 +238,10 @@ h2 {
   .history { border-radius: 10px; }
 }
 
+.illust { margin: 2.2rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.illust img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); background: #fff; }
+.illust figcaption { font-size: 0.8rem; font-style: italic; line-height: 1.55; color: var(--fg-muted); text-align: center; padding: 0 0.5rem; }
+
 /* ==========================================================
    Layout v2 — reference: news-magazine article (dark hero band,
    centered headline, hero image over the band edge, narrow reading
@@ -425,11 +429,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       <span>✝ 잠언 22:7</span>
     </div>
   </div>
-  <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">일러스트 ①</span>
-      <span class="illust-desc">고대 장면: 빌린 자가 채권자의 장부 앞에 고개를 숙인 모습 — 의무의 무게, 조용한 위엄으로</span>
-    </div>
+  <figure class="hero-figure">
+      <img src="img/02-1.webp" width="1360" height="712" alt="빌린 사람이 채권자의 장부 앞에 고개를 숙이고 서 있는 고대 장면" fetchpriority="high">
+      <figcaption>장부에 이름이 적히는 순간, 선택의 일부도 함께 넘어갑니다</figcaption>
+    </figure>
 </section>
 
 <article>
@@ -490,11 +493,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 
     <p>솔로몬은 개인 재무 지침서를 쓴 게 아닙니다. 하지만 그의 경고는 세 번째 유형 — 미래의 자유를 현재의 편안함과 바꾸는 소비적 부채 — 에 정확히 겨냥되어 있습니다.</p>
 
-    <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">일러스트 ②</span>
-      <span class="illust-desc">세 갈래 길: 오르막(생산적), 평지(중립), 내리막 나선(소비적) — 단순하고 우아한 길 메타포로</span>
-    </div>
+    <figure class="illust">
+      <img src="img/02-2.webp" width="1360" height="907" alt="오르막, 평지, 땅속으로 감겨 들어가는 나선으로 갈라지는 세 갈래 길" loading="lazy">
+      <figcaption>같은 빚이라도 어느 길로 이어지느냐가 다릅니다</figcaption>
+    </figure>
 
     <h2>네 가지 교훈 — 그때와 지금</h2>
 
@@ -529,11 +531,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       </div>
     </div>
 
-    <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">일러스트 ③</span>
-      <span class="illust-desc">1920년대 월스트리트 마진 거래에서 2008년 서브프라임까지 — 부채가 오해될 때 대규모 손실이 어떻게 작동하는지 보여주는 타임라인</span>
-    </div>
+    <figure class="illust">
+      <img src="img/02-3.webp" width="1360" height="463" alt="1920년대 월스트리트의 증권 시세 테이프가 2008년 압류 주택 표지판까지 이어지는 그림" loading="lazy">
+      <figcaption>1929년 신용 매수에서 2008년 압류까지 — 빚이 한꺼번에 몰리면 경제 전체가 묶입니다</figcaption>
+    </figure>
 
     <h2>타임머신으로 보는 역사적 울림</h2>
 

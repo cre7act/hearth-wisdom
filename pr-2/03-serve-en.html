@@ -237,6 +237,10 @@ h2 {
 .servant-change.mid { background: var(--gold-pale); color: var(--gold); border: 1px solid var(--border); }
 .servant-result.mid { background: var(--gold-pale); color: var(--fg-sub); }
 
+.illust { margin: 2.2rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.illust img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); background: #fff; }
+.illust figcaption { font-size: 0.8rem; font-style: italic; line-height: 1.55; color: var(--fg-muted); text-align: center; padding: 0 0.5rem; }
+
 /* ==========================================================
    Layout v2 — reference: news-magazine article (dark hero band,
    centered headline, hero image over the band edge, narrow reading
@@ -422,11 +426,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       <span>✝ Mark 10:43–45 · Proverbs 11:24–25</span>
     </div>
   </div>
-  <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">Illustration ①</span>
-      <span class="illust-desc">Jesus kneeling to wash his disciples' feet — the highest one in the lowest place</span>
-    </div>
+  <figure class="hero-figure">
+      <img src="img/03-1.webp" width="1360" height="907" alt="Jesus kneeling to wash a disciple&#x27;s feet" fetchpriority="high">
+      <figcaption>The highest one took the lowest place</figcaption>
+    </figure>
 </section>
 
 <article>
@@ -503,11 +506,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       </div>
     </div>
 
-    <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">Illustration ②</span>
-      <span class="illust-desc">A neighborhood shopkeeper smiling as he slips a little extra into a regular's bag — trust passing across the counter</span>
-    </div>
+    <figure class="illust">
+      <img src="img/03-2.webp" width="1360" height="907" alt="A neighborhood shopkeeper slipping one more apple into a regular customer&#x27;s bag" loading="lazy">
+      <figcaption>One extra apple brings her back next week</figcaption>
+    </figure>
 
     <h2>What this teaching really says</h2>
 
@@ -546,11 +548,10 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       </div>
     </div>
 
-    <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">Illustration ③</span>
-      <span class="illust-desc">1982 — Tylenol bottles being cleared off every pharmacy shelf. Trust kept, at a great cost.</span>
-    </div>
+    <figure class="illust">
+      <img src="img/03-3.webp" width="1360" height="907" alt="Pharmacists in 1982 clearing every bottle off the shelf into a recall box" loading="lazy">
+      <figcaption>1982: they emptied the shelves and kept the trust</figcaption>
+    </figure>
 
     <h2>Echoes through history, seen from the time machine</h2>
 
