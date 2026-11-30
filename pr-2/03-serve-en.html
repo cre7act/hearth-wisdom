@@ -396,6 +396,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 @media (min-width: 768px) { .illust figcaption, .hero-figure figcaption { font-size: 1rem; } }
 .disclaimer { font-size: 0.875rem; line-height: 1.7; }
 .logo-text { font-size: 1.0625rem; }
+
+/* closing questions: bigger, numbered, nothing else around them (11-30) */
+.reflection { counter-reset: q; padding-block: 0.6rem; }
+.reflection .reflection-q { counter-increment: q; font-family: var(--ff-serif); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
+.reflection .reflection-q::before { content: counter(q); font-family: var(--ff-sans, system-ui), sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
+@media (min-width: 768px) { .reflection .reflection-q { font-size: 1.3125rem; } }
 </style>
 </head>
 <body>
@@ -554,17 +560,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
     </figure>
 
 
-    <h2>The question this leaves us with</h2>
-
-    <p><strong>Who am I serving right now — and is my money sitting with people who serve, too?</strong></p>
-
-    <p>Look back a hundred years, and the names that survived are mostly names that served someone, faithfully, for a long time. Not flashy — but steady. That's the kind of life, and the kind of investing, we're aiming for.</p>
+    <h2>Questions this leaves us with</h2>
 
     <div class="reflection">
-      <div class="reflection-title">🕰 Questions to sit with</div>
-      <div class="reflection-q">Whose problem does my work solve — and what problem is it?</div>
-      <div class="reflection-q">Did I do "a little extra" for someone today, even though no one was watching?</div>
-      <div class="reflection-q">The places where I spend and keep my money — do they serve their customers, or take from them?</div>
+      <div class="reflection-q">Whose problem does my work solve?</div>
+      <div class="reflection-q">Did I do a little extra for someone today, even with no one watching?</div>
+      <div class="reflection-q">Do the places I spend and keep my money serve people, or take from them?</div>
     </div>
 
     <div class="closing-scripture">

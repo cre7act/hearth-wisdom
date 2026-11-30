@@ -394,6 +394,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 @media (min-width: 768px) { .illust figcaption, .hero-figure figcaption { font-size: 1rem; } }
 .disclaimer { font-size: 0.875rem; line-height: 1.7; }
 .logo-text { font-size: 1.0625rem; }
+
+/* closing questions: bigger, numbered, nothing else around them (11-30) */
+.reflection { counter-reset: q; padding-block: 0.6rem; }
+.reflection .reflection-q { counter-increment: q; font-family: var(--ff-serif); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
+.reflection .reflection-q::before { content: counter(q); font-family: var(--ff-sans, system-ui), sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
+@media (min-width: 768px) { .reflection .reflection-q { font-size: 1.3125rem; } }
 </style>
 </head>
 <body>
@@ -563,19 +569,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
     </figure>
 
 
-    <h2>이 비유가 남기는 질문</h2>
-
-    <p>사실 이 이야기는 돈에 관한 게 아니에요. 달란트는 그보다 훨씬 큰 질문을 위한 문이었습니다.</p>
-
-    <p><strong>당신은 무엇을 받았나요 — 그리고 그것으로 무엇을 하고 있나요?</strong></p>
-
-    <p>시간, 관계, 재능, 기회 — 이 모든 것이 달란트입니다. 우리는 그것을 쓰고 있나요, 아니면 두려움 때문에 땅속 어딘가에 묻어두고 있나요?</p>
+    <h2>이 교훈이 남기는 질문</h2>
 
     <div class="reflection">
-      <div class="reflection-title">🕰 생각해볼 질문들</div>
-      <div class="reflection-q">지금 두려움 때문에 묻어두고 있는 달란트가 있나요? 돈일 수도 있고, 시간이나 재능일 수도 있어요.</div>
-      <div class="reflection-q">혹시 "잃지 않으면 된다"는 생각이 오히려 나를 멈추게 하고 있진 않나요?</div>
-      <div class="reflection-q">내가 맡은 것들 — 시간, 돈, 관계, 재능 — 을 10년 뒤 돌아봤을 때, 어떻게 쓴 사람이었으면 좋겠나요?</div>
+      <div class="reflection-q">두려워서 묻어둔 달란트가 있나요?</div>
+      <div class="reflection-q">"잃지만 않으면 된다"는 생각이 나를 멈춰 세우고 있진 않나요?</div>
+      <div class="reflection-q">10년 뒤의 나는, 지금 받은 것을 어떻게 썼다고 말하고 싶나요?</div>
     </div>
 
     <div class="closing-scripture">

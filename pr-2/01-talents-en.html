@@ -698,6 +698,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 @media (min-width: 768px) { .illust figcaption, .hero-figure figcaption { font-size: 1rem; } }
 .disclaimer { font-size: 0.875rem; line-height: 1.7; }
 .logo-text { font-size: 1.0625rem; }
+
+/* closing questions: bigger, numbered, nothing else around them (11-30) */
+.reflection { counter-reset: q; padding-block: 0.6rem; }
+.reflection .reflection-q { counter-increment: q; font-family: var(--ff-serif); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
+.reflection .reflection-q::before { content: counter(q); font-family: var(--ff-sans, system-ui), sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
+@media (min-width: 768px) { .reflection .reflection-q { font-size: 1.3125rem; } }
 </style>
 </head>
 <body>
@@ -871,19 +877,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
     </figure>
 
 
-    <h2>The question this leaves us with</h2>
-
-    <p>In the end, this story isn't really about money. The talents are a doorway to a bigger question.</p>
-
-    <p><strong>What have you been given — and what are you doing with it?</strong></p>
-
-    <p>Time, relationships, skills, opportunities. They're all talents. Are we using them, or have we buried a few somewhere because we're afraid?</p>
+    <h2>Questions this leaves us with</h2>
 
     <div class="reflection">
-      <div class="reflection-title">🕰 Questions to sit with</div>
-      <div class="reflection-q">Is there a talent you've buried out of fear? It might be money, or it might be time or a skill.</div>
-      <div class="reflection-q">Could "as long as I don't lose anything" be the very thing holding you back?</div>
-      <div class="reflection-q">Ten years from now, looking back at your time, money, relationships and gifts, how do you hope you'll have used them?</div>
+      <div class="reflection-q">Is there a talent you've buried because you were afraid?</div>
+      <div class="reflection-q">Is "just don't lose anything" what's holding you back?</div>
+      <div class="reflection-q">Ten years from now, how do you want to say you used what you were given?</div>
     </div>
 
     <div class="closing-scripture">
