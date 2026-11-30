@@ -609,3 +609,9 @@ body { font-size: 1.125rem; line-height: 1.9; }
 .wp-block-image.hw-figure figcaption, .hw-hero-figure figcaption { font-size: 0.9375rem; line-height: 1.6; color: var(--wp--preset--color--fg-muted); }
 @media (min-width: 768px) { .wp-block-image.hw-figure figcaption, .hw-hero-figure figcaption { font-size: 1rem; } }
 .hw-disclaimer, .hw-footer { font-size: 0.875rem; line-height: 1.7; }
+
+/* closing questions: bigger, numbered (11-30) */
+.hw-reflection-list { counter-reset: q; }
+.hw-reflection-list li { counter-increment: q; font-family: var(--wp--preset--font-family--heading); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
+.hw-reflection-list li::before { content: counter(q); font-size: 0.875rem; font-weight: 700; color: var(--wp--preset--color--gold); }
+@media (min-width: 768px) { .hw-reflection-list li { font-size: 1.3125rem; } }

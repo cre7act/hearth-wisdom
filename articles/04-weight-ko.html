@@ -394,6 +394,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 @media (min-width: 768px) { .illust figcaption, .hero-figure figcaption { font-size: 1rem; } }
 .disclaimer { font-size: 0.875rem; line-height: 1.7; }
 .logo-text { font-size: 1.0625rem; }
+
+/* closing questions: bigger, numbered, nothing else around them (11-30) */
+.reflection { counter-reset: q; padding-block: 0.6rem; }
+.reflection .reflection-q { counter-increment: q; font-family: var(--ff-serif); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
+.reflection .reflection-q::before { content: counter(q); font-family: var(--ff-sans, system-ui), sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
+@media (min-width: 768px) { .reflection .reflection-q { font-size: 1.3125rem; } }
 </style>
 <body>
 
@@ -558,17 +564,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
     </figure>
 
 
-    <h2>이 말씀이 남기는 질문</h2>
-
-    <p><strong>내 통장에 있는 돈은 얼마나 무거운가요 — 그리고 나는 그 무게를 알고 쓰고 있나요?</strong></p>
-
-    <p>긴 시간을 돌아보면, 오래 남은 부는 대부분 천천히, 무겁게 쌓인 돈이었어요. 빠르진 않아도 흔들리지 않는 돈. 우리가 지향하는 삶과 투자도 그런 모습이에요.</p>
+    <h2>이 교훈이 남기는 질문</h2>
 
     <div class="reflection">
-      <div class="reflection-title">🕰 생각해볼 질문들</div>
-      <div class="reflection-q">최근에 '가볍게' 쓴 돈이 있나요? 그 돈은 어디서 왔나요?</div>
-      <div class="reflection-q">지금 내 삶에서 가장 무거운 돈은 무엇인가요 — 번 돈인가요, 빌린 돈인가요?</div>
-      <div class="reflection-q">아이에게(또는 나 자신에게) 돈의 무게를 느끼게 해줄 작은 습관은 뭘까요?</div>
+      <div class="reflection-q">최근에 가볍게 쓴 돈은 어디서 온 돈이었나요?</div>
+      <div class="reflection-q">지금 내 삶에서 가장 무거운 돈은 무엇인가요?</div>
+      <div class="reflection-q">아이에게 돈의 무게를 알려줄 작은 습관 하나는 무엇일까요?</div>
     </div>
 
     <div class="closing-scripture">

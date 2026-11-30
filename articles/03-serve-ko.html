@@ -394,6 +394,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 @media (min-width: 768px) { .illust figcaption, .hero-figure figcaption { font-size: 1rem; } }
 .disclaimer { font-size: 0.875rem; line-height: 1.7; }
 .logo-text { font-size: 1.0625rem; }
+
+/* closing questions: bigger, numbered, nothing else around them (11-30) */
+.reflection { counter-reset: q; padding-block: 0.6rem; }
+.reflection .reflection-q { counter-increment: q; font-family: var(--ff-serif); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
+.reflection .reflection-q::before { content: counter(q); font-family: var(--ff-sans, system-ui), sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
+@media (min-width: 768px) { .reflection .reflection-q { font-size: 1.3125rem; } }
 </style>
 </head>
 <body>
@@ -552,17 +558,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
     </figure>
 
 
-    <h2>이 말씀이 남기는 질문</h2>
-
-    <p><strong>나는 지금 누구를 섬기고 있나요 — 그리고 내 돈은 누구를 섬기는 곳에 머물고 있나요?</strong></p>
-
-    <p>100년을 돌아보면, 오래 살아남은 이름들은 대부분 누군가를 꾸준히 섬긴 이름들이었어요. 화려하진 않아도 흔들리지 않았습니다. 우리가 지향하는 삶과 투자도 그런 모습이에요.</p>
+    <h2>이 교훈이 남기는 질문</h2>
 
     <div class="reflection">
-      <div class="reflection-title">🕰 생각해볼 질문들</div>
-      <div class="reflection-q">내가 하는 일은 누구의 어떤 문제를 풀어주고 있나요?</div>
-      <div class="reflection-q">오늘 아무도 보지 않는데도 "조금 더" 해준 일이 있나요?</div>
-      <div class="reflection-q">내가 돈을 쓰고 맡기는 곳은 — 고객을 섬기는 곳인가요, 빼앗는 곳인가요?</div>
+      <div class="reflection-q">내 일은 누구의 어떤 문제를 풀어주고 있나요?</div>
+      <div class="reflection-q">오늘 아무도 보지 않을 때 "조금 더" 해준 일이 있나요?</div>
+      <div class="reflection-q">내가 돈을 쓰고 맡기는 곳은 사람을 섬기나요, 빼앗나요?</div>
     </div>
 
     <div class="closing-scripture">
