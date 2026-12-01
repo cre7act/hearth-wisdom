@@ -410,6 +410,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 .reflection .reflection-q { counter-increment: q; font-family: var(--ff-serif); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
 .reflection .reflection-q::before { content: counter(q); font-family: var(--ff-sans, system-ui), sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
 @media (min-width: 768px) { .reflection .reflection-q { font-size: 1.3125rem; } }
+
+/* Korean line breaks by word, card heads wrap on phones (12-01) */
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
+.servant-head { flex-wrap: wrap; row-gap: 0.4rem; }
+.servant-name { min-width: 8em; }
+@media (max-width: 520px) { .servant-change { flex-shrink: 1; } }
 </style>
 </head>
 <body>

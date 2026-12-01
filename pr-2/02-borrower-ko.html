@@ -403,6 +403,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 .reflection .reflection-q { counter-increment: q; font-family: var(--ff-serif); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
 .reflection .reflection-q::before { content: counter(q); font-family: var(--ff-sans, system-ui), sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
 @media (min-width: 768px) { .reflection .reflection-q { font-size: 1.3125rem; } }
+
+/* Korean line breaks by word, card heads wrap on phones (12-01) */
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
+.servant-head { flex-wrap: wrap; row-gap: 0.4rem; }
+.servant-name { min-width: 8em; }
+@media (max-width: 520px) { .servant-change { flex-shrink: 1; } }
 </style>
 </head>
 <body>
@@ -504,6 +510,14 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       <figcaption>같은 빚이라도 어느 길로 이어지느냐가 다릅니다</figcaption>
     </figure>
 
+
+    <h2>예를 들어, 매달 40만 원 자동차 할부</h2>
+
+    <p>이런 경우를 생각해봅시다. 서른다섯 살 직장인이 새 차를 60개월 할부로 샀습니다. 매달 40만 원, 5년 동안 내는 돈은 모두 2,400만 원입니다.</p>
+
+    <p>2년쯤 지나, 연봉은 조금 적지만 정말 가고 싶던 회사에서 제안이 옵니다. 그런데 계산기를 두드려보면 매달 40만 원이 먼저 걸립니다. 결국 제안을 미룹니다.</p>
+
+    <p>차가 나쁜 건 아닙니다. 다만 그 할부는 매달 40만 원과 함께 <strong>선택 하나</strong>도 가져가고 있었습니다. 잠언이 말한 종의 자리는 이렇게 조용히 찾아옵니다.</p>
     <h2>네 가지 교훈 — 그때와 지금</h2>
 
     <div class="lessons">
