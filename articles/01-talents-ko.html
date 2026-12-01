@@ -399,6 +399,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 .reflection .reflection-q { counter-increment: q; font-family: var(--ff-serif); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
 .reflection .reflection-q::before { content: counter(q); font-family: var(--ff-sans, system-ui), sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
 @media (min-width: 768px) { .reflection .reflection-q { font-size: 1.3125rem; } }
+
+/* Korean line breaks by word, card heads wrap on phones (12-01) */
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
+.servant-head { flex-wrap: wrap; row-gap: 0.4rem; }
+.servant-name { min-width: 8em; }
+@media (max-width: 520px) { .servant-change { flex-shrink: 1; } }
 </style>
 </head>
 <body>
@@ -529,6 +535,14 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 
     <p>처음엔 좀 불공평하게 들릴 수도 있어요. 그런데 이건 수백 년의 경제 역사가 확인해온 원리이기도 합니다: <strong>성장은 복리로 작동합니다.</strong> 움직이는 사람은 더 얻고, 묻어두는 사람은 있던 것마저 잃어요.</p>
 
+
+    <h2>요즘으로 치면: 통장에 묻어둔 1,000만 원</h2>
+
+    <p>요즘 이야기로 바꿔볼게요. 비상금 1,000만 원을 이자가 거의 없는 입출금 통장에 3년 동안 그대로 둔다고 해봐요. 통장 숫자는 그대로 1,000만 원이에요. 잃은 게 없어 보이죠.</p>
+
+    <p>그런데 그사이 물가가 해마다 3%씩 올랐다면(가정), 3년 뒤 그 돈으로 살 수 있는 건 지금 돈으로 <strong>약 915만 원어치</strong>예요. 아무것도 안 했는데 85만 원쯤이 조용히 줄어든 거예요. 셋째 종이 땅에 묻은 달란트처럼요.</p>
+
+    <p>그렇다고 무조건 어딘가에 투자하라는 말은 아니에요. 당장 쓸 비상금은 꺼내기 쉬운 곳에 두는 게 맞아요. 다만 "안전하게 묻어둔 돈"도 그냥 머물러 있지는 않다는 것, 그걸 알고 고르는 것이 청지기의 시작이에요.</p>
     <h2>네 가지 교훈 — 그때와 지금</h2>
 
     <div class="lessons">

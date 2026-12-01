@@ -400,6 +400,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 .reflection .reflection-q { counter-increment: q; font-family: var(--ff-serif); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
 .reflection .reflection-q::before { content: counter(q); font-family: var(--ff-sans, system-ui), sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
 @media (min-width: 768px) { .reflection .reflection-q { font-size: 1.3125rem; } }
+
+/* Korean line breaks by word, card heads wrap on phones (12-01) */
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
+.servant-head { flex-wrap: wrap; row-gap: 0.4rem; }
+.servant-name { min-width: 8em; }
+@media (max-width: 520px) { .servant-change { flex-shrink: 1; } }
 </style>
 <body>
 
@@ -469,6 +475,14 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 
     
 
+
+    <h2>연말정산 환급금 50만 원은 어떤 돈일까요?</h2>
+
+    <p>2~3월이 되면 연말정산 환급금이 들어오죠. 50만 원이 통장에 찍히면 왠지 보너스를 받은 기분이 들어요. 그래서 그 주말에 외식하고, 미뤄둔 물건을 사고, 금방 사라집니다.</p>
+
+    <p>그런데 이 돈은 어디서 왔을까요? 사실은 지난 1년 동안 내 월급에서 세금으로 조금씩 더 떼어갔던 돈이 돌아온 거예요. 땀으로 번, 원래 무거운 돈이죠. 머릿속 통장이 "공돈"이라는 꼬리표를 붙였을 뿐이에요.</p>
+
+    <p>이번엔 꼬리표를 바꿔보세요. 들어온 날 바로 쓰지 말고, <strong>"1년 치 내 월급"</strong>이라는 이름을 붙여 다른 통장에 일주일만 넣어두는 거예요. 같은 50만 원인데, 쓰는 방식이 달라집니다.</p>
     <h2>세 가지 돈. 세 가지 무게.</h2>
 
     <div class="servant-cards">

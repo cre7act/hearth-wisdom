@@ -400,6 +400,12 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
 .reflection .reflection-q { counter-increment: q; font-family: var(--ff-serif); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
 .reflection .reflection-q::before { content: counter(q); font-family: var(--ff-sans, system-ui), sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
 @media (min-width: 768px) { .reflection .reflection-q { font-size: 1.3125rem; } }
+
+/* Korean line breaks by word, card heads wrap on phones (12-01) */
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
+.servant-head { flex-wrap: wrap; row-gap: 0.4rem; }
+.servant-name { min-width: 8em; }
+@media (max-width: 520px) { .servant-change { flex-shrink: 1; } }
 </style>
 </head>
 <body>
@@ -515,6 +521,14 @@ h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1
       <figcaption>사과 한 알의 덤이 다음 주에도 손님을 이 가게로 데려와요</figcaption>
     </figure>
 
+
+    <h2>우리 동네에도 있는 섬기는 장사</h2>
+
+    <p>멀리 갈 필요도 없어요. 동네 세탁소를 떠올려볼까요. 셔츠를 맡겼는데, 찾으러 가보니 달랑거리던 단추가 단단히 다시 달려 있어요. 돈을 더 받지도 않았고, 말도 없었어요.</p>
+
+    <p>단추 하나에 든 시간은 2분 남짓이에요. 그런데 그날 이후로 우리는 다른 세탁소를 찾지 않죠. 새로 이사 온 이웃에게도 거기를 알려주고요.</p>
+
+    <p>주인 입장에서 보면, 단추 하나가 오래가는 단골과 소개 손님 몇 명이 된 셈이에요. <strong>섬김은 손해처럼 보여도, 사실은 가장 오래가는 장사</strong>예요.</p>
     <h2>이 말씀이 실제로 말하는 것</h2>
 
     <p><strong>"주면 줄어든다"는 건 계산기의 생각이에요.</strong> 성경은 조금 다른 계산법을 알려줍니다.</p>
