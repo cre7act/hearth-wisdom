@@ -1,0 +1,64 @@
+name: Design preview (GitHub Pages)
+
+# Fixed links to see the article design on any phone, no login:
+#   main          -> https://cre7act.github.io/hearth-wisdom/
+#   pull request  -> https://cre7act.github.io/hearth-wisdom/pr-<number>/  (link is commented on the PR)
+# Built from articles/ by tools/build_site.py and pushed to the gh-pages branch.
+# One-time setting: Settings -> Pages -> Source "Deploy from a branch" -> gh-pages / (root).
+
+on:
+  push:
+    branches: [main]
+    paths: ["articles/**", "tools/build_site.py", ".github/workflows/pages.yml"]
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ["articles/**", "tools/build_site.py", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.event.pull_request.number || 'main' }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Where to publish
+        id: dest
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "dir=pr-${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"
+            echo "label=PR #${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "dir=." >> "$GITHUB_OUTPUT"
+            echo "label=main" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build site
+        run: |
+          pip install --quiet beautifulsoup4
+          python3 tools/build_site.py articles _site "${{ steps.dest.outputs.label }}"
+          touch _site/.nojekyll
+
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./_site
+          destination_dir: ${{ steps.dest.outputs.dir }}
+          keep_files: true
+          commit_message: "preview: ${{ steps.dest.outputs.label }}"
+
+      - name: Comment the link on the PR
+        if: github.event_name == 'pull_request' && github.event.action == 'opened'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --body \
+            "🔥 디자인 미리보기 (폰에서 바로): https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/pr-${{ github.event.pull_request.number }}/  — 푸시할 때마다 1~2분 뒤 갱신됩니다."

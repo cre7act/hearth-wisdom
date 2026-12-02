@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>은사는 자랑이 아니라 세움이다</title>
+<meta name="description" content="잠언 22장 7절은 3,000년 전에 한 문장으로 말했습니다. 부채는 돈이 아니라 선택지를 잃는 일이라고.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600;700&family=Noto+Sans+KR:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+:root {
+  --bg:           #FDFAF5;
+  --bg-card:      #FFFFFF;
+  --bg-scripture: #F5EFE2;
+  --bg-dark:      #1A1208;
+  --fg:           #1A1208;
+  --fg-sub:       #3D2B14;
+  --fg-muted:     #7A6648;
+  --border:       #E0D4BC;
+  --gold:         #B8860B;
+  --gold-light:   #D4A843;
+  --gold-pale:    #FAF2DC;
+  --green:        #2D5A27;
+  --green-bg:     #EBF5E9;
+  --red:          #7A2120;
+  --red-bg:       #FAEAEA;
+  --ink:          #4A3520;
+
+  --ff-display:   'Noto Serif KR', Georgia, serif;
+  --ff-body:      'Noto Serif KR', Georgia, serif;
+  --ff-sans:      'Noto Sans KR', sans-serif;
+  --ff-mono:      'JetBrains Mono', 'Courier New', monospace;
+
+  --max-w:        680px;
+  --gutter:       clamp(1rem, 5vw, 2.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F0B05; --bg-card: #1C1509; --bg-scripture: #1F1A0E;
+    --fg: #F0E8D5; --fg-sub: #C8B896; --fg-muted: #8A7558;
+    --border: #332810; --gold: #D4A843; --gold-light: #E8C070;
+    --gold-pale: #1F1A09; --green: #5CA856; --green-bg: #0D1F0C;
+    --red: #D06060; --red-bg: #1A0A0A; --ink: #C8B896;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F0B05; --bg-card: #1C1509; --bg-scripture: #1F1A0E;
+  --fg: #F0E8D5; --fg-sub: #C8B896; --fg-muted: #8A7558;
+  --border: #332810; --gold: #D4A843; --gold-light: #E8C070;
+  --gold-pale: #1F1A09; --green: #5CA856; --green-bg: #0D1F0C;
+  --red: #D06060; --red-bg: #1A0A0A; --ink: #C8B896;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--ff-body);
+  font-size: clamp(1rem, 1.8vw, 1.05rem);
+  line-height: 1.9;
+  word-break: keep-all;
+  padding-inline: var(--gutter);
+}
+
+.site-header {
+  max-width: var(--max-w); margin: 0 auto; padding-block: 1.1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+}
+.logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: var(--fg); }
+.logo-icon {
+  width: 30px; height: 30px;
+  background: linear-gradient(135deg, var(--gold), #5C2E00);
+  border-radius: 8px; display: grid; place-items: center; font-size: 0.9rem;
+}
+.logo-text { font-family: var(--ff-display); font-size: 0.85rem; font-weight: 700; line-height: 1.25; }
+.logo-text span { display: block; font-size: 0.6rem; font-weight: 400; color: var(--fg-muted); font-family: var(--ff-mono); letter-spacing: 0.05em; }
+.site-nav { display: flex; gap: 1.3rem; list-style: none; }
+.site-nav a { font-size: 0.75rem; color: var(--fg-muted); text-decoration: none; font-family: var(--ff-sans); }
+.site-nav a:hover { color: var(--gold); }
+
+article { max-width: var(--max-w); margin: 0 auto; padding-block: 2.5rem 5rem; }
+
+.art-eyebrow {
+  font-family: var(--ff-mono); font-size: 0.62rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold);
+  margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.6rem;
+}
+.art-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--gold); }
+
+.art-title {
+  font-family: var(--ff-display); font-size: clamp(1.75rem, 5vw, 2.6rem);
+  font-weight: 700; line-height: 1.25; word-break: keep-all;
+  color: var(--fg); margin-bottom: 0.7rem;
+}
+.art-title em { font-style: italic; color: var(--gold-light); }
+
+.art-subtitle {
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  color: var(--fg-sub); line-height: 1.8; margin-bottom: 1.5rem; font-weight: 300;
+}
+.art-meta {
+  display: flex; gap: 1.2rem; flex-wrap: wrap;
+  font-family: var(--ff-mono); font-size: 0.62rem; letter-spacing: 0.06em;
+  color: var(--fg-muted); padding-bottom: 1.8rem; border-bottom: 2px solid var(--border);
+}
+.art-meta span { display: flex; align-items: center; gap: 0.3rem; }
+
+.body-text { margin-top: 1.8rem; }
+.body-text p { color: var(--fg-sub); margin-bottom: 1.3rem; max-width: 62ch; }
+.body-text strong { color: var(--fg); font-weight: 700; }
+.body-text em { color: var(--ink); font-style: normal; font-weight: 600; }
+
+h2 {
+  font-family: var(--ff-display); font-size: clamp(1.15rem, 3vw, 1.45rem);
+  font-weight: 700; color: var(--fg); margin-top: 3rem; margin-bottom: 1rem;
+  word-break: keep-all; line-height: 1.35;
+}
+
+.scripture {
+  background: var(--bg-scripture); border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0; padding: 1.4rem 1.6rem; margin-block: 2rem; position: relative;
+}
+.scripture::before {
+  content: '\201C'; position: absolute; top: -0.3rem; left: 1rem;
+  font-family: var(--ff-display); font-size: 4rem; color: var(--gold); opacity: 0.22; line-height: 1;
+}
+.scripture-text {
+  font-family: var(--ff-display); font-size: 1.05rem;
+  color: var(--ink); line-height: 1.9; margin-bottom: 0.6rem;
+}
+.scripture-ref {
+  font-family: var(--ff-mono); font-size: 0.6rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gold); font-weight: 500;
+}
+
+/* 부채 스펙트럼 */
+.debt-spectrum {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.3rem 1.5rem; margin-block: 1.8rem;
+}
+.spectrum-label {
+  font-family: var(--ff-mono); font-size: 0.6rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 1rem;
+}
+.spectrum-row {
+  display: flex; align-items: baseline; gap: 0.8rem;
+  padding-block: 0.5rem; border-bottom: 1px solid var(--border); font-size: 0.88rem;
+}
+.spectrum-row:last-child { border-bottom: none; }
+.spectrum-tag {
+  font-family: var(--ff-mono); font-size: 0.6rem; padding: 2px 8px;
+  border-radius: 99px; flex-shrink: 0; font-weight: 500; min-width: 6.5rem; text-align: center; box-sizing: border-box;
+}
+.tag-green { background: var(--green-bg); color: var(--green); }
+.tag-yellow { background: var(--gold-pale); color: var(--gold); }
+.tag-red { background: var(--red-bg); color: var(--red); }
+.spectrum-desc { color: var(--fg-sub); line-height: 1.6; font-family: var(--ff-sans); font-size: 0.85rem; }
+
+/* 일러스트 슬롯 */
+.illust-slot {
+  border: 2px dashed var(--border); border-radius: 14px;
+  padding: 1.8rem 1.5rem; margin-block: 2rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.7rem;
+  background: linear-gradient(135deg, var(--gold-pale), var(--bg-scripture));
+}
+.illust-icon { font-size: 2rem; opacity: 0.5; }
+.illust-label { font-family: var(--ff-mono); font-size: 0.58rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); opacity: 0.7; }
+.illust-desc { font-size: 0.82rem; color: var(--fg-muted); font-style: italic; text-align: center; line-height: 1.6; font-family: var(--ff-sans); }
+
+/* 레슨 */
+.lessons { display: flex; flex-direction: column; gap: 0.6rem; margin-block: 1.2rem 2rem; }
+.lesson {
+  display: flex; gap: 1rem; background: var(--bg-card);
+  border: 1px solid var(--border); border-left: 3px solid var(--gold);
+  border-radius: 0 10px 10px 0; padding: 1rem 1.2rem;
+}
+.lesson-n { font-family: var(--ff-mono); font-size: 0.72rem; color: var(--gold-light); font-weight: 500; flex-shrink: 0; margin-top: 2px; }
+.lesson-title { font-family: var(--ff-display); font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
+.lesson-text { font-size: 0.87rem; color: var(--fg-sub); line-height: 1.75; font-family: var(--ff-sans); }
+
+/* 역사 */
+.history { background: var(--bg-dark); border-radius: 14px; padding: 1.5rem; margin-block: 2rem; color: #F0E8D5; }
+.history-label { font-family: var(--ff-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 1rem; }
+.history-item {
+  display: flex; gap: 0.8rem; padding-block: 0.7rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  font-size: 0.87rem; line-height: 1.8; color: rgba(240,232,213,0.82);
+  font-family: var(--ff-sans);
+}
+.history-item:last-child { border-bottom: none; }
+.history-item::before { content: '↳'; color: var(--gold-light); flex-shrink: 0; margin-top: 2px; }
+.history-item strong { color: #F0E8D5; font-family: var(--ff-display); }
+
+/* 리플렉션 */
+.reflection {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-top: 3px solid var(--gold); border-radius: 0 0 12px 12px;
+  padding: 1.3rem 1.5rem; margin-block: 2rem;
+}
+.reflection-title { font-family: var(--ff-display); font-size: 0.88rem; font-weight: 700; margin-bottom: 0.9rem; }
+.reflection-q {
+  display: flex; gap: 0.7rem; padding-block: 0.55rem;
+  border-bottom: 1px solid var(--border); font-size: 0.87rem;
+  color: var(--fg-sub); line-height: 1.7; font-family: var(--ff-sans);
+}
+.reflection-q:last-child { border-bottom: none; }
+.reflection-q::before { content: '→'; color: var(--gold); flex-shrink: 0; }
+
+.closing-scripture { text-align: center; padding: 2.2rem 1.5rem; margin-block: 2rem; border-block: 2px solid var(--border); }
+.closing-scripture .scripture-text { font-size: clamp(1rem, 2.5vw, 1.15rem); }
+
+.related { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; margin-block: 2rem; }
+.related-label { font-family: var(--ff-mono); font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 0.8rem; }
+.related-item { display: flex; gap: 0.7rem; padding-block: 0.6rem; border-bottom: 1px solid var(--border); text-decoration: none; }
+.related-item:last-child { border-bottom: none; }
+.related-item::before { content: '→'; color: var(--gold); flex-shrink: 0; }
+.related-name { font-size: 0.87rem; font-weight: 500; color: var(--fg); line-height: 1.4; font-family: var(--ff-sans); }
+.related-cat { font-size: 0.65rem; color: var(--fg-muted); margin-top: 0.1rem; font-family: var(--ff-mono); }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.2rem; }
+.tag {
+  font-family: var(--ff-mono); font-size: 0.62rem; padding: 3px 10px;
+  background: var(--gold-pale); color: var(--gold);
+  border-radius: 99px; border: 1px solid var(--border); text-decoration: none;
+}
+
+.disclaimer { font-size: 0.72rem; color: var(--fg-muted); line-height: 1.7; border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.5rem; font-family: var(--ff-sans); }
+
+@media (max-width: 520px) {
+  .site-nav { display: none; }
+  .lesson { flex-direction: column; gap: 0.3rem; }
+  .history { border-radius: 10px; }
+}
+
+.illust { margin: 2.2rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.illust img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); background: #fff; }
+.illust figcaption { font-size: 0.8rem; font-style: italic; line-height: 1.55; color: var(--fg-muted); text-align: center; padding: 0 0.5rem; }
+
+/* ==========================================================
+   Layout v2 — reference: news-magazine article (dark hero band,
+   centered headline, hero image over the band edge, narrow reading
+   column, lead box, centered pull quotes, quiet tags)
+   ========================================================== */
+:root {
+  --read-w: 620px;        /* reading column */
+  --wide-w: 780px;        /* hero image + inline figures */
+  --hero-bg: #1A1208;
+  --hero-fg: #F3ECDD;
+  --hero-sub: #B9A98A;
+  --chip-bg: rgba(243, 236, 221, 0.08);
+  --tag-bg: #F1ECE2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --hero-bg: #1C1509; --hero-fg: #F3ECDD; --hero-sub: #A8987A; --tag-bg: #1C1509; }
+}
+:root[data-theme="dark"] { --hero-bg: #1C1509; --hero-fg: #F3ECDD; --hero-sub: #A8987A; --tag-bg: #1C1509; }
+
+/* top bar + hero share one dark band, full bleed */
+.site-header, .hero {
+  margin-inline: calc(-1 * var(--gutter));
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  background: var(--hero-bg);
+}
+.site-header { max-width: none; border-bottom: 1px solid rgba(243,236,221,0.08); padding-block: 0.8rem; }
+.site-header > * { }
+.site-header .logo { color: var(--hero-fg); }
+.site-header .logo-text span { color: var(--hero-sub); }
+.site-header .site-nav { margin: 0; padding: 0; }
+.site-header .site-nav a { color: var(--hero-sub); }
+
+.hero {
+  padding-block: 2.6rem 0;
+  /* band ends halfway down the hero image */
+  background: linear-gradient(to bottom, var(--hero-bg) 0, var(--hero-bg) calc(100% - 7rem), var(--bg) calc(100% - 7rem));
+}
+.hero-inner { max-width: var(--read-w); margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 0.9rem; padding-bottom: 2rem; }
+.hero .art-eyebrow { color: var(--gold-light); margin: 0; justify-content: center; }
+.hero .art-eyebrow::before { display: none; }
+.hero .art-title { color: var(--hero-fg); margin: 0; font-size: clamp(1.6rem, 4.4vw, 2.3rem); line-height: 1.3; }
+.hero .art-title em { color: var(--gold-light); }
+html[lang="ko"] .hero .art-title em { font-style: normal; }
+.hero .art-meta { border: 0; padding: 0; color: var(--hero-sub); justify-content: center; gap: 0.5rem; }
+.hero .art-meta span {
+  background: var(--chip-bg); border: 1px solid rgba(243,236,221,0.14);
+  border-radius: 99px; padding: 3px 10px; letter-spacing: 0.02em;
+}
+.hero-figure { max-width: var(--wide-w); margin: 0 auto; }
+.hero-figure img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
+.hero-figure figcaption { font-size: 0.72rem; color: var(--fg-muted); margin-top: 0.5rem; text-align: left; }
+.hero .illust-slot { max-width: var(--wide-w); margin: 0 auto; background: var(--bg-card); }
+.hero.no-figure { background: var(--hero-bg); padding-bottom: 0.5rem; }
+
+/* reading column */
+article { max-width: var(--read-w); padding-block: 2rem 5rem; }
+.body-text { margin-top: 0; }
+.body-text p { max-width: none; font-size: 1rem; line-height: 1.95; }
+
+/* series card + lead box */
+.series-card {
+  display: flex; align-items: center; gap: 0.8rem;
+  border: 1px solid var(--border); background: var(--bg-card);
+  padding: 0.8rem 1rem; border-radius: 4px; margin-bottom: 1.4rem;
+  text-decoration: none; color: var(--fg);
+}
+.series-card .logo-icon { flex: none; }
+.series-card .sc-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.35; }
+.series-card .sc-text b { font-family: var(--ff-serif); font-size: 0.95rem; }
+.series-card .sc-text span { font-size: 0.74rem; color: var(--fg-muted); }
+.series-card .sc-btn {
+  flex: none; font-size: 0.72rem; font-weight: 700; padding: 5px 10px; border-radius: 4px;
+  background: var(--fg); color: var(--bg);
+}
+.lead-box {
+  border: 1px solid var(--border); padding: 1.1rem 1.25rem; margin-bottom: 2.2rem;
+  font-size: 0.9rem; line-height: 1.85; color: var(--fg-sub); background: var(--bg-card);
+}
+
+/* section headings: small and firm */
+h2 {
+  font-size: 1.12rem; margin-top: 2.8rem; margin-bottom: 0.9rem;
+  display: flex; align-items: baseline; gap: 0.55rem;
+}
+h2::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 2px; background: var(--gold); transform: translateY(-0.1rem); }
+
+/* scripture → centered pull quote */
+.scripture, .closing-scripture {
+  background: none; border: 0; border-radius: 0; text-align: center;
+  padding: 0.6rem 0.4rem; margin-block: 2.2rem;
+}
+.scripture::before, .closing-scripture::before { display: none; }
+.scripture .scripture-text, .closing-scripture .scripture-text {
+  font-family: var(--ff-serif); font-style: normal; font-size: 1.08rem; line-height: 1.85; color: var(--fg);
+}
+.scripture .scripture-ref, .closing-scripture .scripture-ref { margin-top: 0.6rem; color: var(--fg-muted); }
+.closing-scripture { border-block: 1px solid var(--border); padding-block: 1.8rem; }
+
+/* inline figures break out a little wider than the text */
+.body-text .illust, .body-text .illust-slot {
+  margin-inline: calc((var(--read-w) - min(var(--wide-w), 100vw - 2 * var(--gutter))) / 2);
+}
+@media (max-width: 820px) { .body-text .illust, .body-text .illust-slot { margin-inline: 0; } }
+.illust img { border-radius: 6px; }
+.illust figcaption { text-align: left; font-style: normal; font-size: 0.74rem; padding: 0; }
+
+/* tags: quiet grey pills */
+.tags .tag { background: var(--tag-bg); color: var(--fg-muted); border-color: var(--border); }
+
+@media (max-width: 520px) {
+  .hero { padding-block: 1.8rem 0; background: linear-gradient(to bottom, var(--hero-bg) 0, var(--hero-bg) calc(100% - 4rem), var(--bg) calc(100% - 4rem)); }
+  .hero-inner { padding-bottom: 1.4rem; }
+  .site-header .logo-text span { display: none; }
+}
+
+
+/* ==========================================================
+   Type v3 — big, calm reading (reference: news article body)
+   one centered column ~800px · body 18px phone / 20px desktop
+   line 1.9–2.0 · captions 15–16px grey · nothing under 13px
+   ========================================================== */
+:root { --read-w: 800px; --wide-w: 900px; }
+body { font-size: 1.125rem; }
+.body-text p { font-size: 1.125rem; line-height: 1.9; margin-bottom: 1.4em; }
+@media (min-width: 768px) { .body-text p { font-size: 1.25rem; line-height: 2; } }
+
+/* headings */
+.hero .art-title { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.22; }
+h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1rem; }
+@media (min-width: 768px) { h2 { font-size: 1.75rem; } }
+
+/* small text: 13–14px floor */
+.art-eyebrow, .hero .art-meta, .hero .art-meta span, .tag, .scripture-ref, .defn-label,
+.illust-label, .servant-no, .history-label, .related-label, .related-cat, .lesson-n,
+.series-card .sc-btn, .logo-text span, .site-nav a, .spectrum-label, .spectrum-tag { font-size: 0.875rem; }
+.hero .art-meta span { padding: 4px 12px; }
+
+/* lead + quotes */
+.lead-box { font-size: 1.125rem; line-height: 1.85; padding: 1.3rem 1.5rem; }
+.scripture .scripture-text, .closing-scripture .scripture-text { font-size: 1.375rem; line-height: 1.75; }
+@media (min-width: 768px) { .lead-box { font-size: 1.1875rem; } .scripture .scripture-text, .closing-scripture .scripture-text { font-size: 1.5rem; } }
+
+/* components: 17px body, 18px titles */
+.defn-row, .servant-body p, .servant-result, .servant-change, .lesson-text, .history-item,
+.reflection-q, .related-name, .illust-desc, .spectrum-desc { font-size: 1.0625rem; line-height: 1.75; }
+.servant-name, .lesson-title, .reflection-title { font-size: 1.125rem; }
+.series-card .sc-text b { font-size: 1.125rem; }
+.series-card .sc-text span { font-size: 0.9375rem; }
+
+/* captions + footer: grey, 15–16px, like the reference */
+.illust figcaption, .hero-figure figcaption { font-size: 0.9375rem; line-height: 1.6; color: var(--fg-muted); }
+@media (min-width: 768px) { .illust figcaption, .hero-figure figcaption { font-size: 1rem; } }
+.disclaimer { font-size: 0.875rem; line-height: 1.7; }
+.logo-text { font-size: 1.0625rem; }
+
+/* closing questions: bigger, numbered, nothing else around them (11-30) */
+.reflection { counter-reset: q; padding-block: 0.6rem; }
+.reflection .reflection-q { counter-increment: q; font-family: var(--ff-serif); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
+.reflection .reflection-q::before { content: counter(q); font-family: var(--ff-sans, system-ui), sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
+@media (min-width: 768px) { .reflection .reflection-q { font-size: 1.3125rem; } }
+
+/* Korean line breaks by word, card heads wrap on phones (12-01) */
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
+.servant-head { flex-wrap: wrap; row-gap: 0.4rem; }
+.servant-name { min-width: 8em; }
+@media (max-width: 520px) { .servant-change { flex-shrink: 1; } }
+
+/* White v4 (12-02): white page and white top band in light mode — no cream or brown backgrounds */
+:root { --bg: #FFFFFF; --bg-scripture: #F7F7F5; --gold-pale: #F7F7F5; --border: #E8E6E1; --tag-bg: #F3F3F1;
+  --hero-bg: #FFFFFF; --hero-fg: #1A1208; --hero-sub: #7A6648; --chip-bg: #F7F7F5; --hero-accent: #B8860B; --hero-line: #E8E6E1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hero-accent: #D4A843; --hero-line: rgba(243,236,221,0.14); --chip-bg: rgba(243,236,221,0.08); } }
+:root[data-theme="dark"] { --hero-accent: #D4A843; --hero-line: rgba(243,236,221,0.14); --chip-bg: rgba(243,236,221,0.08); }
+.site-header { border-bottom-color: var(--hero-line); }
+.hero .art-eyebrow, .hero .art-title em { color: var(--hero-accent); }
+.hero .art-meta span { border-color: var(--hero-line); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="#" class="logo">
+    <div class="logo-icon">🔥</div>
+    <div class="logo-text">
+      Hearth Wisdom
+      <span>Wisdom for living in a money-driven world</span>
+    </div>
+  </a>
+  <nav aria-label="사이트 내비게이션">
+    <ul class="site-nav">
+      <li><a href="#">지혜</a></li>
+      <li><a href="#">역사</a></li>
+      <li><a href="#">가족</a></li>
+      <li><a href="#">소개</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="art-eyebrow">고대의 지혜 · 고린도전서 12장</div>
+    <h1 class="art-title">은사는 자랑이 아니라 세움이다:<br><em>내가 받은 것은 누구를 위한 것일까</em></h1>
+    <div class="art-meta">
+      <span>📅 2026년 12월</span>
+      <span>⏱ 읽기 시간 약 4분</span>
+      <span>✝ 고린도전서 12:7 · 14:12</span>
+    </div>
+  </div>
+  <div class="illust-slot">
+      <span class="illust-icon">🖼</span>
+      <span class="illust-label">일러스트 ①</span>
+      <span class="illust-desc">서로 다른 악기(바이올린, 북, 플루트, 작은 하프)를 든 사람들이 둥글게 모여 한 곡을 함께 연주하는 작은 합주</span>
+    </div>
+</section>
+
+<article>
+  <a href="#" class="series-card">
+    <span class="logo-icon">🔥</span>
+    <span class="sc-text"><b>Hearth Wisdom</b><span>돈이 움직이는 세상을 휘둘리지 않고 사는 지혜</span></span>
+    <span class="sc-btn">+ 뉴스레터</span>
+  </a>
+  <div class="lead-box">누구에게나 잘하는 게 하나쯤 있어요. 말을 잘하거나, 손이 빠르거나, 사람 마음을 잘 읽거나. 그런데 그 재능은 누구를 위한 걸까요? 바울은 고린도 교회에 분명하게 말했어요. 은사는 나를 빛내라고 주신 게 아니라, 함께 세우라고 주신 거라고요.</div>
+
+
+  <div class="body-text">
+
+    <p>고린도 교회는 은사가 넘치는 교회였어요. 그런데 문제도 넘쳤어요. 누가 더 신령한지, 누구의 은사가 더 대단한지를 두고 편이 갈렸죠.</p>
+
+    <p>바울은 그들에게 편지를 쓰면서 아주 쉬운 그림 하나를 꺼내요. 바로 우리 몸이에요.</p>
+
+    <div class="scripture">
+      <p class="scripture-text">"각 사람에게 성령을 나타내심은 유익하게 하려 하심이라"</p>
+      <div class="scripture-ref">고린도전서 12:7 · 개역개정</div>
+    </div>
+
+    <h2>은사란 무엇일까요?</h2>
+
+    <p>'은사'라고 하면 특별한 사람만 가진 능력처럼 들려요. 그런데 바울은 "각 사람에게"라고 말해요. 누구에게나 있다는 거예요. 그리고 그 목적은 '유익', 곧 함께 잘되는 것이에요.</p>
+
+    <div class="defn-box">
+      <div class="defn-label">이 말씀을 쉬운 말로 바꾸면</div>
+      <div class="defn-row"><span class="defn-key">은사</span><span class="defn-val">원어 카리스마(χάρισμα) — '거저 받은 선물'. 내가 만든 게 아니라 받은 것</span></div>
+      <div class="defn-row"><span class="defn-key">몸</span><span class="defn-val">서로 다른 지체가 하나로 이어진 공동체</span></div>
+      <div class="defn-row"><span class="defn-key">덕을 세우다</span><span class="defn-val">원어 오이코도메(οἰκοδομή) — '집을 짓다'. 서로를 한 층씩 세워 올리는 것</span></div>
+      <div class="defn-row"><span class="defn-key">자랑</span><span class="defn-val">받은 것을 내가 만든 것처럼 여기는 마음</span></div>
+    </div>
+
+    <p>바울은 앞에서 이렇게 물었어요. "네게 있는 것 중에 받지 아니한 것이 무엇이냐 네가 받았은즉 어찌하여 받지 아니한 것 같이 자랑하느냐"(4:7). <strong>자랑은 받은 것을 잊어버린 자리에서 시작돼요.</strong></p>
+
+    <h2>몸이 가르쳐 주는 세 가지</h2>
+
+    <div class="servant-cards">
+      <div class="servant-card">
+        <div class="servant-head">
+          <span class="servant-no">첫 번째</span>
+          <span class="servant-name">드러나는 지체</span>
+          <span class="servant-change mid">칭찬받기 쉬움</span>
+        </div>
+        <div class="servant-body">
+          <p>말을 잘하고, 앞에 서는 은사예요. 눈에 잘 띄어서 자랑하기도 쉬워요. 그래서 바울은 "눈이 손더러 내가 너를 쓸 데가 없다 하지 못하리라"(21절)고 해요.</p>
+          <div class="servant-result mid">드러나는 은사일수록 다른 지체가 필요하다.</div>
+        </div>
+      </div>
+
+      <div class="servant-card">
+        <div class="servant-head">
+          <span class="servant-no">두 번째</span>
+          <span class="servant-name">일하는 지체</span>
+          <span class="servant-change up">몸을 움직임</span>
+        </div>
+        <div class="servant-body">
+          <p>준비하고, 나르고, 정리하는 은사예요. 박수는 적어도, 이 손과 발이 없으면 몸은 한 걸음도 못 가요.</p>
+          <div class="servant-result ok">묵묵히 일하는 은사가 몸을 실제로 움직인다.</div>
+        </div>
+      </div>
+
+      <div class="servant-card">
+        <div class="servant-head">
+          <span class="servant-no">세 번째</span>
+          <span class="servant-name">약해 보이는 지체</span>
+          <span class="servant-change up">더 요긴함</span>
+        </div>
+        <div class="servant-body">
+          <p>기도하는 사람, 들어주는 사람, 눈에 안 띄는 자리. 바울은 "더 약하게 보이는 몸의 지체가 도리어 요긴하고"(22절)라고 말해요.</p>
+          <div class="servant-result ok">약해 보이는 자리가 오히려 몸을 지킨다.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="illust-slot">
+      <span class="illust-icon">🖼</span>
+      <span class="illust-label">일러스트 ②</span>
+      <span class="illust-desc">세 사람이 큰 바구니 하나를 함께 나르는 장면 — 앞에서 길을 살피는 사람, 가운데서 드는 사람, 뒤에서 받치는 사람</span>
+    </div>
+
+    <h2>이 말씀이 실제로 말하는 것</h2>
+
+    <p>바울의 결론은 비교가 아니라 연결이에요.</p>
+
+    <div class="scripture">
+      <p class="scripture-text">"만일 한 지체가 고통을 받으면 모든 지체도 함께 고통을 받고 한 지체가 영광을 얻으면 모든 지체도 함께 즐거워하느니라"</p>
+      <div class="scripture-ref">고린도전서 12:26 · 개역개정</div>
+    </div>
+
+    <p>내 은사가 빛날 때 몸 전체가 즐거워하고, 다른 사람의 은사가 빛날 때 나도 함께 즐거워해요. 그러면 자랑할 이유도, 시기할 이유도 사라져요.</p>
+
+    <p>바울은 은사를 구하지 말라고 하지 않았어요. 오히려 더 풍성하게 구하라고 했죠. 다만 목적을 분명히 했어요. "교회의 덕을 세우기 위하여"(14:12). 그리고 그 사이 13장에 사랑을 넣었어요. 사랑 없이 쓰는 은사는 "소리 나는 구리와 울리는 꽹과리"(13:1)일 뿐이라고요. <strong>기준은 하나예요. 이 은사로 누가 세워지는가.</strong></p>
+
+    <h2>예를 들어, 엑셀을 잘하는 동료</h2>
+
+    <p>이런 경우를 생각해볼까요. 팀에 엑셀을 정말 잘하는 사람이 있어요. 다른 사람이 반나절 걸리는 일을 10분 만에 끝내죠.</p>
+
+    <p>그 재능으로 할 수 있는 일은 두 가지예요. 혼자 빨리 끝내고 "역시 대단해"라는 말을 듣는 것. 아니면 금요일 오후 30분을 내서 팀원들에게 그 방법을 알려주는 것.</p>
+
+    <p>두 번째를 고르면 그 사람은 덜 특별해 보일지 몰라요. 그런데 다음 달부터 팀 전체의 퇴근이 빨라져요. <strong>은사가 '나'를 넘어 '몸'으로 흘러간 거예요.</strong></p>
+
+    <h2>세 가지 교훈 — 그때와 지금</h2>
+
+    <div class="lessons">
+      <div class="lesson">
+        <div class="lesson-n">01</div>
+        <div class="lesson-body">
+          <div class="lesson-title">은사는 받은 것이다</div>
+          <div class="lesson-text">내가 잘하는 것도 처음엔 받은 것이었어요. 받은 것을 기억하면, 자랑이 감사로 바뀌어요.</div>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-n">02</div>
+        <div class="lesson-body">
+          <div class="lesson-title">기준은 '누가 세워졌는가'다</div>
+          <div class="lesson-text">칭찬을 받았는지가 아니라, 누가 세워졌는지가 은사를 잘 쓴 증거예요.</div>
+        </div>
+      </div>
+      <div class="lesson">
+        <div class="lesson-n">03</div>
+        <div class="lesson-body">
+          <div class="lesson-title">재능으로 번 것도 세움의 도구다</div>
+          <div class="lesson-text">월급도, 수입도 결국 내 재능이 누군가에게 쓸모 있었던 대가예요. 그렇게 번 것을 나를 드러내는 표시가 아니라, 다시 누군가를 세우는 도구로 써요.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="illust-slot">
+      <span class="illust-icon">🖼</span>
+      <span class="illust-label">일러스트 ③</span>
+      <span class="illust-desc">저녁 식탁을 가족이 함께 차리는 장면 — 아빠는 냄비를 옮기고, 아이는 수저를 놓고, 엄마는 물을 따른다. 서로 다른 손이 한 식탁을 만든다</span>
+    </div>
+
+
+    <h2>이 교훈이 남기는 질문</h2>
+
+    <div class="reflection">
+      <div class="reflection-q">내가 받은 은사는 무엇인가요? 잘한다는 말을 자주 듣는 것부터 떠올려 보세요.</div>
+      <div class="reflection-q">그 은사로 최근에 누가 세워졌나요?</div>
+      <div class="reflection-q">내가 부러워하던 누군가의 은사를, 오늘 함께 기뻐할 수 있을까요?</div>
+    </div>
+
+    <div class="closing-scripture">
+      <p class="scripture-text">"각각 은사를 받은 대로 하나님의 여러 가지 은혜를 맡은 선한 청지기 같이 서로 봉사하라"</p>
+      <div class="scripture-ref">베드로전서 4:10 · 개역개정</div>
+    </div>
+
+    <div class="related">
+      <div class="related-label">📚 이어서 읽기</div>
+      <a href="#" class="related-item"><div><div class="related-name">섬기는 자가 큰 자다: 가장 오래된 비즈니스 원칙</div><div class="related-cat">고대의 지혜</div></div></a>
+      <a href="#" class="related-item"><div><div class="related-name">지극히 작은 것에 충성된 자: 믿을 만한 사람은 작은 데서 자란다</div><div class="related-cat">고대의 지혜</div></div></a>
+      <a href="#" class="related-item"><div><div class="related-name">달란트 비유: 역사상 가장 오래된 투자 수업</div><div class="related-cat">고대의 지혜</div></div></a>
+    </div>
+
+    <div class="tags">
+      <a href="#" class="tag">#은사</a>
+      <a href="#" class="tag">#덕을세우다</a>
+      <a href="#" class="tag">#공동체</a>
+      <a href="#" class="tag">#성경의지혜</a>
+      <a href="#" class="tag">#고린도전서12장</a>
+    </div>
+
+    <p class="disclaimer">이 블로그는 성경적 세계관으로 경제 역사와 삶의 지혜를 탐구합니다. 특정 기업이나 종목에 대한 투자 권유가 아닙니다. 성경 구절은 개역개정판을 기준으로 합니다.</p>
+
+  </div>
+</article>
+
+</body>
+</html>

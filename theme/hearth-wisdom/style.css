@@ -4,7 +4,7 @@ Theme URI: https://example.com/hearth-wisdom
 Description: Hearth Wisdom blog — child theme of Twenty Twenty-Five. Wisdom for living in a money-driven world.
 Author: Soon
 Template: twentytwentyfive
-Version: 0.2.0
+Version: 0.3.0
 Requires at least: 6.7
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
@@ -469,14 +469,17 @@ body b { font-weight: 600; }
    column (620px), lead box, centered scripture, quiet tags.
    ========================================================= */
 :root {
-	--hw-band: #1A1208;
-	--hw-band-fg: #F3ECDD;
-	--hw-band-sub: #B9A98A;
-	--hw-band-line: rgba(243, 236, 221, 0.14);
-	--hw-tag-bg: #F1ECE2;
+	/* White v4 (12-02): the top band is white in light mode */
+	--hw-band: #FFFFFF;
+	--hw-band-fg: #1A1208;
+	--hw-band-sub: #7A6648;
+	--hw-band-line: #E8E6E1;
+	--hw-band-chip: #F7F7F5;
+	--hw-band-accent: #B8860B;
+	--hw-tag-bg: #F3F3F1;
 }
 @media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) { --hw-band: #1C1509; --hw-band-sub: #A8987A; --hw-tag-bg: #1C1509; }
+	:root:not([data-theme="light"]) { --hw-band: #1C1509; --hw-band-fg: #F3ECDD; --hw-band-sub: #A8987A; --hw-band-line: rgba(243, 236, 221, 0.14); --hw-band-chip: rgba(243, 236, 221, 0.06); --hw-band-accent: #D4A843; --hw-tag-bg: #1C1509; }
 }
 
 /* top bar joins the band */
@@ -497,12 +500,12 @@ body b { font-weight: 600; }
 .wp-block-group.hw-hero-inner > * { margin: 0; }
 .hw-hero .hw-eyebrow { justify-content: center; }
 .hw-hero .hw-eyebrow::before { display: none; }
-.hw-hero .hw-eyebrow a { color: var(--wp--preset--color--gold-light); }
+.hw-hero .hw-eyebrow a { color: var(--hw-band-accent); }
 .hw-hero .hw-title { color: var(--hw-band-fg); font-size: clamp(1.6rem, 4.4vw, 2.3rem); line-height: 1.3; }
 .wp-block-group.hw-meta { border: 0; padding: 0; justify-content: center; gap: 0.5rem; color: var(--hw-band-sub); }
 .wp-block-group.hw-meta > * {
 	margin: 0; padding: 3px 10px; border-radius: 99px;
-	border: 1px solid var(--hw-band-line); background: rgba(243, 236, 221, 0.06);
+	border: 1px solid var(--hw-band-line); background: var(--hw-band-chip);
 	font-family: var(--wp--preset--font-family--mono); font-size: 0.66rem; letter-spacing: 0.02em;
 	color: var(--hw-band-sub);
 }
@@ -579,3 +582,39 @@ body b { font-weight: 600; }
 	.hw-hero { padding-top: 1.8rem; background: linear-gradient(to bottom, var(--hw-band) 0, var(--hw-band) calc(100% - 4rem), var(--wp--preset--color--bg) calc(100% - 4rem)); }
 	.wp-block-group.hw-spectrum-row { flex-direction: column; gap: 0.4rem; }
 }
+
+/* ==========================================================
+   6. Type v3 — big, calm reading (reference: news article body)
+   one centered column 800px · body 18px phone / 20px desktop
+   line 1.9–2.0 · captions 15–16px grey · nothing under 14px.
+   Same scale as articles/*.html (tools/type_v3.css).
+   ========================================================== */
+body { font-size: 1.125rem; line-height: 1.9; }
+.wp-block-post-content > p { font-size: 1.125rem; line-height: 1.9; }
+@media (min-width: 768px) { .wp-block-post-content > p { font-size: 1.25rem; line-height: 2; } }
+
+.hw-hero .hw-title { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.22; }
+.wp-block-post-content h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1rem; }
+@media (min-width: 768px) { .wp-block-post-content h2 { font-size: 1.75rem; } }
+
+.hw-eyebrow, .hw-meta, .wp-block-group.hw-meta > *, .hw-label, .hw-scripture-ref, .hw-card-no,
+.hw-lesson-n, .hw-related-list em, .hw-tags a, .hw-spectrum-tag, .hw-sc-btn a { font-size: 0.875rem; }
+
+.hw-lead { font-size: 1.125rem; line-height: 1.85; padding: 1.3rem 1.5rem; }
+.hw-scripture-text { font-size: 1.375rem; line-height: 1.75; }
+@media (min-width: 768px) { .hw-lead { font-size: 1.1875rem; } .hw-scripture-text { font-size: 1.5rem; } }
+
+.hw-defn > .hw-defn-row, .hw-card-body > p, .hw-card-body > p.hw-result, .hw-badge, .hw-lesson-text,
+.hw-history-item, .hw-reflection-list li, .hw-related-list li, .hw-illust-desc, .hw-spectrum-desc { font-size: 1.0625rem; line-height: 1.75; }
+.hw-card-name, .hw-lesson-title, .hw-reflection-title, .hw-sc-name { font-size: 1.125rem; }
+.hw-sc-tag { font-size: 0.9375rem; }
+
+.wp-block-image.hw-figure figcaption, .hw-hero-figure figcaption { font-size: 0.9375rem; line-height: 1.6; color: var(--wp--preset--color--fg-muted); }
+@media (min-width: 768px) { .wp-block-image.hw-figure figcaption, .hw-hero-figure figcaption { font-size: 1rem; } }
+.hw-disclaimer, .hw-footer { font-size: 0.875rem; line-height: 1.7; }
+
+/* closing questions: bigger, numbered (11-30) */
+.hw-reflection-list { counter-reset: q; }
+.hw-reflection-list li { counter-increment: q; font-family: var(--wp--preset--font-family--heading); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
+.hw-reflection-list li::before { content: counter(q); font-size: 0.875rem; font-weight: 700; color: var(--wp--preset--color--gold); }
+@media (min-width: 768px) { .hw-reflection-list li { font-size: 1.3125rem; } }
