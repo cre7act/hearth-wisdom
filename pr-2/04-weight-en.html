@@ -408,6 +408,15 @@ html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
 .servant-head { flex-wrap: wrap; row-gap: 0.4rem; }
 .servant-name { min-width: 8em; }
 @media (max-width: 520px) { .servant-change { flex-shrink: 1; } }
+
+/* White v4 (12-02): white page and white top band in light mode — no cream or brown backgrounds */
+:root { --bg: #FFFFFF; --bg-scripture: #F7F7F5; --gold-pale: #F7F7F5; --border: #E8E6E1; --tag-bg: #F3F3F1;
+  --hero-bg: #FFFFFF; --hero-fg: #1A1208; --hero-sub: #7A6648; --chip-bg: #F7F7F5; --hero-accent: #B8860B; --hero-line: #E8E6E1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hero-accent: #D4A843; --hero-line: rgba(243,236,221,0.14); --chip-bg: rgba(243,236,221,0.08); } }
+:root[data-theme="dark"] { --hero-accent: #D4A843; --hero-line: rgba(243,236,221,0.14); --chip-bg: rgba(243,236,221,0.08); }
+.site-header { border-bottom-color: var(--hero-line); }
+.hero .art-eyebrow, .hero .art-title em { color: var(--hero-accent); }
+.hero .art-meta span { border-color: var(--hero-line); }
 </style>
 </head>
 <body>
