@@ -469,14 +469,17 @@ body b { font-weight: 600; }
    column (620px), lead box, centered scripture, quiet tags.
    ========================================================= */
 :root {
-	--hw-band: #1A1208;
-	--hw-band-fg: #F3ECDD;
-	--hw-band-sub: #B9A98A;
-	--hw-band-line: rgba(243, 236, 221, 0.14);
-	--hw-tag-bg: #F1ECE2;
+	/* White v4 (12-02): the top band is white in light mode */
+	--hw-band: #FFFFFF;
+	--hw-band-fg: #1A1208;
+	--hw-band-sub: #7A6648;
+	--hw-band-line: #E8E6E1;
+	--hw-band-chip: #F7F7F5;
+	--hw-band-accent: #B8860B;
+	--hw-tag-bg: #F3F3F1;
 }
 @media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]) { --hw-band: #1C1509; --hw-band-sub: #A8987A; --hw-tag-bg: #1C1509; }
+	:root:not([data-theme="light"]) { --hw-band: #1C1509; --hw-band-fg: #F3ECDD; --hw-band-sub: #A8987A; --hw-band-line: rgba(243, 236, 221, 0.14); --hw-band-chip: rgba(243, 236, 221, 0.06); --hw-band-accent: #D4A843; --hw-tag-bg: #1C1509; }
 }
 
 /* top bar joins the band */
@@ -497,12 +500,12 @@ body b { font-weight: 600; }
 .wp-block-group.hw-hero-inner > * { margin: 0; }
 .hw-hero .hw-eyebrow { justify-content: center; }
 .hw-hero .hw-eyebrow::before { display: none; }
-.hw-hero .hw-eyebrow a { color: var(--wp--preset--color--gold-light); }
+.hw-hero .hw-eyebrow a { color: var(--hw-band-accent); }
 .hw-hero .hw-title { color: var(--hw-band-fg); font-size: clamp(1.6rem, 4.4vw, 2.3rem); line-height: 1.3; }
 .wp-block-group.hw-meta { border: 0; padding: 0; justify-content: center; gap: 0.5rem; color: var(--hw-band-sub); }
 .wp-block-group.hw-meta > * {
 	margin: 0; padding: 3px 10px; border-radius: 99px;
-	border: 1px solid var(--hw-band-line); background: rgba(243, 236, 221, 0.06);
+	border: 1px solid var(--hw-band-line); background: var(--hw-band-chip);
 	font-family: var(--wp--preset--font-family--mono); font-size: 0.66rem; letter-spacing: 0.02em;
 	color: var(--hw-band-sub);
 }
