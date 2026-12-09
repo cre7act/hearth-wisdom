@@ -618,3 +618,36 @@ body { font-size: 1.125rem; line-height: 1.9; }
 .hw-reflection-list li { counter-increment: q; font-family: var(--wp--preset--font-family--heading); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
 .hw-reflection-list li::before { content: counter(q); font-size: 0.875rem; font-weight: 700; color: var(--wp--preset--color--gold); }
 @media (min-width: 768px) { .hw-reflection-list li { font-size: 1.3125rem; } }
+
+/* =========================================================
+   6. Series list (home) — 2026-12-10
+   Same band as an article; below it, the series in reading
+   order (oldest first) with a number, so a reader can start
+   at 01 or jump to the one that fits where they are.
+   ========================================================= */
+.hw-home-hero { padding-bottom: 0.6rem; }
+.hw-home-eyebrow { font-family: var(--wp--preset--font-family--mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hw-band-accent); }
+.hw-home-tagline { color: var(--hw-band-sub); font-style: italic; }
+.hw-home-how { max-width: 30em; font-size: 0.86rem; line-height: 1.7; color: var(--hw-band-sub); }
+.hw-series-list { list-style: none; padding: 0; margin: 0; counter-reset: hw-series; }
+.hw-series-list > li { counter-increment: hw-series; border-bottom: 1px solid var(--wp--preset--color--border); padding-block: 1.4rem; margin: 0; }
+.hw-series-list > li:first-child { padding-top: 0.4rem; }
+.wp-block-group.hw-series-item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+.wp-block-group.hw-series-item > *,
+.wp-block-group.hw-series-text > * { margin: 0; }
+.wp-block-group.hw-series-text { display: flex; flex-direction: column; gap: 0.45rem; }
+.hw-series-thumb img { border-radius: 4px; background: #fff; display: block; width: 100%; height: 100%; object-fit: cover; }
+.hw-series-cat { font-family: var(--wp--preset--font-family--mono); font-size: 0.64rem; letter-spacing: 0.06em; }
+.hw-series-cat::before { content: counter(hw-series, decimal-leading-zero) " \00b7 "; color: var(--wp--preset--color--gold); font-weight: 700; }
+.hw-series-cat a { color: var(--wp--preset--color--fg-muted); text-decoration: none; }
+.hw-series-title { font-size: clamp(1.15rem, 3.4vw, 1.4rem); line-height: 1.35; }
+.hw-series-title a { color: var(--wp--preset--color--fg); text-decoration: none; }
+.hw-series-title a:hover, .hw-series-title a:focus-visible { color: var(--wp--preset--color--gold); }
+.hw-series-excerpt { font-size: 0.88rem; line-height: 1.75; color: var(--wp--preset--color--fg-sub); }
+.hw-series-excerpt p { margin: 0; }
+.wp-block-group.hw-series-meta { gap: 0.4rem; }
+.wp-block-group.hw-series-meta > * { margin: 0; font-family: var(--wp--preset--font-family--mono); font-size: 0.64rem; color: var(--wp--preset--color--fg-muted); }
+@media (min-width: 640px) {
+	.wp-block-group.hw-series-item { grid-template-columns: minmax(0, 1fr) 200px; align-items: start; }
+	.hw-series-thumb { order: 2; }
+}
