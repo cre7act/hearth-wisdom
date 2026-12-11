@@ -36,8 +36,12 @@
       "Economic History"
     ],
     "date": "2026-11-16 09:00:00",
-    "featured": null,
-    "media": []
+    "featured": "02-1",
+    "media": [
+      "02-1",
+      "02-2",
+      "02-3"
+    ]
   },
   {
     "slug": "whoever-serves-is-the-greatest",
@@ -54,7 +58,33 @@
       "Generosity"
     ],
     "date": "2026-10-30 09:00:00",
-    "featured": null,
-    "media": []
+    "featured": "03-1",
+    "media": [
+      "03-1",
+      "03-2",
+      "03-3"
+    ]
+  },
+  {
+    "slug": "weight-of-money",
+    "file": "weight-of-money.html",
+    "title": "The Weight of Money: Light Money and Heavy Money",
+    "excerpt": "Same twenty dollars. One disappears before you know where it went; the other stays with you for weeks. Money has weight. And that weight isn't set by the amount — it's set by how the money came to you.",
+    "category": "Ancient Wisdom",
+    "verse": "Proverbs 13:11 · Proverbs 23:5",
+    "tags": [
+      "Weight of Money",
+      "Mental Accounting",
+      "House Money",
+      "Bible and Money",
+      "Proverbs"
+    ],
+    "date": "2026-11-01 09:00:00",
+    "featured": "04-1",
+    "media": [
+      "04-1",
+      "04-2",
+      "04-3"
+    ]
   }
 ]
