@@ -9,10 +9,10 @@ name: Design preview (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ["articles/**", "tools/build_site.py", ".github/workflows/pages.yml"]
+    paths: ["articles/**", "tools/build_site.py", "tools/check_articles.py", ".github/workflows/pages.yml"]
   pull_request:
     types: [opened, synchronize, reopened]
-    paths: ["articles/**", "tools/build_site.py", ".github/workflows/pages.yml"]
+    paths: ["articles/**", "tools/build_site.py", "tools/check_articles.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 concurrency:
@@ -43,6 +43,8 @@ jobs:
       - name: Build site
         run: |
           pip install --quiet beautifulsoup4
+          # share/import check: missing or copied description, missing alt text (does not block the preview)
+          python3 tools/check_articles.py articles || echo "::warning::check_articles found problems — see the log above"
           python3 tools/build_site.py articles _site "${{ steps.dest.outputs.label }}"
           touch _site/.nojekyll
 
