@@ -71,7 +71,9 @@ def history(label, items):
 
 
 def reflection(title, qs):
-    return group("hw-reflection", p(title, "hw-reflection-title"), ul("hw-reflection-list", qs))
+    """The closing questions. Since 11-30 the section h2 carries the heading, so title is usually empty."""
+    parts = ([p(title, "hw-reflection-title")] if title else []) + [ul("hw-reflection-list", qs)]
+    return group("hw-reflection", *parts)
 
 
 def related(label, links):

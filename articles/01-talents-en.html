@@ -658,6 +658,66 @@ h2::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radi
   .site-header .logo-text span { display: none; }
 }
 
+
+/* ==========================================================
+   Type v3 — big, calm reading (reference: news article body)
+   one centered column ~800px · body 18px phone / 20px desktop
+   line 1.9–2.0 · captions 15–16px grey · nothing under 13px
+   ========================================================== */
+:root { --read-w: 800px; --wide-w: 900px; }
+body { font-size: 1.125rem; }
+.body-text p { font-size: 1.125rem; line-height: 1.9; margin-bottom: 1.4em; }
+@media (min-width: 768px) { .body-text p { font-size: 1.25rem; line-height: 2; } }
+
+/* headings */
+.hero .art-title { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.22; }
+h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1rem; }
+@media (min-width: 768px) { h2 { font-size: 1.75rem; } }
+
+/* small text: 13–14px floor */
+.art-eyebrow, .hero .art-meta, .hero .art-meta span, .tag, .scripture-ref, .defn-label,
+.illust-label, .servant-no, .history-label, .related-label, .related-cat, .lesson-n,
+.series-card .sc-btn, .logo-text span, .site-nav a, .spectrum-label, .spectrum-tag { font-size: 0.875rem; }
+.hero .art-meta span { padding: 4px 12px; }
+
+/* lead + quotes */
+.lead-box { font-size: 1.125rem; line-height: 1.85; padding: 1.3rem 1.5rem; }
+.scripture .scripture-text, .closing-scripture .scripture-text { font-size: 1.375rem; line-height: 1.75; }
+@media (min-width: 768px) { .lead-box { font-size: 1.1875rem; } .scripture .scripture-text, .closing-scripture .scripture-text { font-size: 1.5rem; } }
+
+/* components: 17px body, 18px titles */
+.defn-row, .servant-body p, .servant-result, .servant-change, .lesson-text, .history-item,
+.reflection-q, .related-name, .illust-desc, .spectrum-desc { font-size: 1.0625rem; line-height: 1.75; }
+.servant-name, .lesson-title, .reflection-title { font-size: 1.125rem; }
+.series-card .sc-text b { font-size: 1.125rem; }
+.series-card .sc-text span { font-size: 0.9375rem; }
+
+/* captions + footer: grey, 15–16px, like the reference */
+.illust figcaption, .hero-figure figcaption { font-size: 0.9375rem; line-height: 1.6; color: var(--fg-muted); }
+@media (min-width: 768px) { .illust figcaption, .hero-figure figcaption { font-size: 1rem; } }
+.disclaimer { font-size: 0.875rem; line-height: 1.7; }
+.logo-text { font-size: 1.0625rem; }
+
+/* closing questions: bigger, numbered, nothing else around them (11-30) */
+.reflection { counter-reset: q; padding-block: 0.6rem; }
+.reflection .reflection-q { counter-increment: q; font-family: var(--ff-serif); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
+.reflection .reflection-q::before { content: counter(q); font-family: var(--ff-sans, system-ui), sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
+@media (min-width: 768px) { .reflection .reflection-q { font-size: 1.3125rem; } }
+
+/* Korean line breaks by word, card heads wrap on phones (12-01) */
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
+.servant-head { flex-wrap: wrap; row-gap: 0.4rem; }
+.servant-name { min-width: 8em; }
+@media (max-width: 520px) { .servant-change { flex-shrink: 1; } }
+
+/* White v4 (12-02): white page and white top band in light mode — no cream or brown backgrounds */
+:root { --bg: #FFFFFF; --bg-scripture: #F7F7F5; --gold-pale: #F7F7F5; --border: #E8E6E1; --tag-bg: #F3F3F1;
+  --hero-bg: #FFFFFF; --hero-fg: #1A1208; --hero-sub: #7A6648; --chip-bg: #F7F7F5; --hero-accent: #B8860B; --hero-line: #E8E6E1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hero-accent: #D4A843; --hero-line: rgba(243,236,221,0.14); --chip-bg: rgba(243,236,221,0.08); } }
+:root[data-theme="dark"] { --hero-accent: #D4A843; --hero-line: rgba(243,236,221,0.14); --chip-bg: rgba(243,236,221,0.08); }
+.site-header { border-bottom-color: var(--hero-line); }
+.hero .art-eyebrow, .hero .art-title em { color: var(--hero-accent); }
+.hero .art-meta span { border-color: var(--hero-line); }
 </style>
 </head>
 <body>
@@ -830,27 +890,13 @@ h2::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radi
       <figcaption>The Great Depression — people lining up outside a bank, then tucking cash under the mattress. Modern-day third servants.</figcaption>
     </figure>
 
-    <h2>Echoes through history, seen from the time machine</h2>
 
-    <div class="history">
-      <div class="history-label">⏳ Where this story left its mark</div>
-      <div class="history-item"><span><strong>Where the word "talent" comes from.</strong> The English word <em>talent</em> started out as that unit of weight. Its modern meaning, a natural gift, grew out of this very parable. Whenever someone says "she's got real talent," they're quietly quoting a two-thousand-year-old story about stewardship.</span></div>
-      <div class="history-item"><span><strong>Every crisis has its third servants.</strong> During the Great Depression, people pulled cash out of banks and hid it at home. Businesses stopped investing, and governments cut spending. Fear froze everything, and the result was far worse than if more people had kept moving.</span></div>
-    </div>
-
-    <h2>The question this leaves us with</h2>
-
-    <p>In the end, this story isn't really about money. The talents are a doorway to a bigger question.</p>
-
-    <p><strong>What have you been given — and what are you doing with it?</strong></p>
-
-    <p>Time, relationships, skills, opportunities. They're all talents. Are we using them, or have we buried a few somewhere because we're afraid?</p>
+    <h2>Questions this leaves us with</h2>
 
     <div class="reflection">
-      <div class="reflection-title">🕰 Questions to sit with</div>
-      <div class="reflection-q">Is there a talent you've buried out of fear? It might be money, or it might be time or a skill.</div>
-      <div class="reflection-q">Could "as long as I don't lose anything" be the very thing holding you back?</div>
-      <div class="reflection-q">Ten years from now, looking back at your time, money, relationships and gifts, how do you hope you'll have used them?</div>
+      <div class="reflection-q">Is there a talent you've buried because you were afraid?</div>
+      <div class="reflection-q">Is "just don't lose anything" what's holding you back?</div>
+      <div class="reflection-q">Ten years from now, how do you want to say you used what you were given?</div>
     </div>
 
     <div class="closing-scripture">

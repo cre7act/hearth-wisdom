@@ -64,6 +64,14 @@
     },
     {
       "step": "writeFile",
+      "path": "/hw/content/weight-of-money.html",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/weight-of-money.html"
+      }
+    },
+    {
+      "step": "writeFile",
       "path": "/hw/content/media/01-1.webp",
       "data": {
         "resource": "url",
@@ -84,6 +92,78 @@
       "data": {
         "resource": "url",
         "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/media/01-3.webp"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/media/02-1.webp",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/media/02-1.webp"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/media/02-2.webp",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/media/02-2.webp"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/media/02-3.webp",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/media/02-3.webp"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/media/03-1.webp",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/media/03-1.webp"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/media/03-2.webp",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/media/03-2.webp"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/media/03-3.webp",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/media/03-3.webp"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/media/04-1.webp",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/media/04-1.webp"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/media/04-2.webp",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/media/04-2.webp"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/hw/content/media/04-3.webp",
+      "data": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/cre7act/hearth-wisdom/main/content/media/04-3.webp"
       }
     },
     {

@@ -21,7 +21,14 @@ npm run dev
 - `theme/hearth-wisdom/` 안의 파일(CSS, 템플릿, 패턴)을 고치고 **브라우저를 새로고침**하면 바로 반영됩니다.
 - 끄기는 `Ctrl + C`. `npm run dev`는 매번 깨끗한 사이트로 시작하므로, 로컬에서 쓴 글은 남지 않습니다.
 
-## 폰에서 보기 (PR 미리보기)
+## 디자인 바로 보기 (고정 링크)
+
+- **main**: https://cre7act.github.io/hearth-wisdom/ — 글 목록 → 글 화면. 폰·PC 어디서나, 로그인 없이.
+- **PR**: https://cre7act.github.io/hearth-wisdom/pr-<번호>/ — PR을 열면 이 링크가 댓글로 달립니다. 푸시하면 1~2분 뒤 갱신.
+- `articles/`의 완성 페이지를 그대로 올립니다 (`tools/build_site.py` → `.github/workflows/pages.yml` → `gh-pages` 브랜치).
+- 처음 한 번: **Settings → Pages → Source: Deploy from a branch → `gh-pages` / (root) → Save**.
+
+## 폰에서 보기 (PR 미리보기 · 워드프레스)
 
 PR을 열면 설명란에 **Preview** 버튼이 자동으로 생깁니다. 누르면 그 브랜치의 테마와 샘플 글이 들어간 워드프레스가 브라우저에서 바로 열립니다. 설치할 것은 없습니다.
 
@@ -41,11 +48,11 @@ PR을 열면 설명란에 **Preview** 버튼이 자동으로 생깁니다. 누�
 
 ```
 theme/hearth-wisdom/     테마 (호스팅에 올라가는 유일한 폴더)
-  theme.json             토큰: 컬러·폰트·폭 (본문 620px / 넓은 요소 780px)
-  style.css              다크모드 + 레이아웃 v2 + 글 컴포넌트 (hw- 접두사)
+  theme.json             토큰: 컬러·폰트·폭 (본문 800px / 넓은 요소 900px)
+  style.css              다크모드 + 레이아웃 v2 + 글자 크기 v3 + 글 컴포넌트 (hw- 접두사)
   templates/single.html  어두운 상단 띠 → 대표 이미지 → 시리즈 카드 → 리드(요약) → 본문
   patterns/              글 컴포넌트 (성경 인용, 개념 박스, 세 갈래 카드, 스펙트럼, 교훈 …)
-articles/                완성된 아티클 페이지 (샘플 글의 원본) + img/
+articles/                완성된 아티클 페이지 (디자인 미리보기 · 샘플 글의 원본) + img/
 content/                 articles/에서 만든 샘플 글 (블록 마크업, 이미지, posts.json)
 playground/
   import.php             content/를 새 워드프레스에 넣는 스크립트 (로컬·PR 미리보기 공용)
@@ -55,9 +62,11 @@ tools/                   생성 스크립트 (Python)
   blocks.py              컴포넌트별 블록 마크업
   build.py               패턴 다시 만들기:    python3 tools/build.py theme/hearth-wisdom
   convert.py             아티클 → 샘플 글:    python3 tools/convert.py articles content
+  build_site.py          디자인 미리보기:      python3 tools/build_site.py articles _site
   make_blueprint.py      미리보기 설정:        python3 tools/make_blueprint.py cre7act/hearth-wisdom main > playground/blueprint.json
 .github/workflows/
-  preview.yml            PR마다 Preview 버튼
+  pages.yml              디자인 미리보기 고정 링크 (main · PR별)
+  preview.yml            PR마다 Preview 버튼 (워드프레스)
   deploy.yml             병합 후 호스팅에 테마 업로드 (호스팅 생기기 전까지 꺼둠)
 ```
 
