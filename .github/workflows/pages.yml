@@ -9,10 +9,10 @@ name: Design preview (GitHub Pages)
 on:
   push:
     branches: [main]
-    paths: ["articles/**", "tools/build_site.py", "tools/check_articles.py", ".github/workflows/pages.yml"]
+    paths: ["articles/**", "tools/build_site.py", "tools/check_articles.py", "tools/approval.py", ".github/workflows/pages.yml"]
   pull_request:
     types: [opened, synchronize, reopened]
-    paths: ["articles/**", "tools/build_site.py", "tools/check_articles.py", ".github/workflows/pages.yml"]
+    paths: ["articles/**", "tools/build_site.py", "tools/check_articles.py", "tools/approval.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 concurrency:

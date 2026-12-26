@@ -16,6 +16,9 @@ from pathlib import Path
 
 from bs4 import BeautifulSoup
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from approval import load as load_status, state as approval_state  # noqa: E402
+
 src, out = Path(sys.argv[1]), Path(sys.argv[2])
 label = sys.argv[3] if len(sys.argv) > 3 else "main"
 if out.exists():
@@ -24,6 +27,7 @@ out.mkdir(parents=True)
 if (src / "img").exists():
     shutil.copytree(src / "img", out / "img")
 
+status = load_status(src)
 items = []
 for page in sorted(src.glob("*.html"), reverse=True):
     # preview copies stay out of search results until the real blog publishes them
@@ -44,14 +48,20 @@ for page in sorted(src.glob("*.html"), reverse=True):
         "eyebrow": re.sub(r"\s+", " ", eb.get_text(" ")).strip() if eb else "",
         "lead": re.sub(r"\s+", " ", lead.get_text(" ")).strip() if lead else "",
         "img": fig["src"] if fig else "",
+        "state": approval_state(src, page.name, status),
     })
 
 cards = "\n".join(f"""  <a class="card" href="{html.escape(i['file'])}">
     {f'<img src="{html.escape(i["img"])}" alt="" loading="lazy">' if i['img'] else '<span class="ph">일러스트 준비 중</span>'}
     <span class="meta"><b>{i['no']}</b> · {i['lang']}{(' · ' + html.escape(i['eyebrow'])) if i['eyebrow'] else ''}</span>
+    <span class="st st-{i['state'][0]}">{html.escape(i['state'][1])}</span>
     <span class="t">{html.escape(i['title'])}</span>
     <span class="l">{html.escape(i['lead'][:140])}{'…' if len(i['lead']) > 140 else ''}</span>
   </a>""" for i in items)
+
+count = {c: sum(1 for i in items if i["state"][0] == c) for c in ("approved", "waiting", "changed", "none")}
+summary = f"발행 승인 {count['approved']} · 확인 대기 {count['waiting']}" + (
+    f" · 다시 확인 {count['changed']}" if count["changed"] else "") + f" · 요청 전 {count['none']}"
 
 (out / "index.html").write_text(f"""<!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
@@ -69,9 +79,14 @@ main{{max-width:780px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-le
 .card img{{width:100%;border-radius:6px;background:#fff}}
 .ph{{display:grid;place-items:center;height:72px;border:1px dashed var(--line);border-radius:6px;color:var(--muted);font:13px system-ui,sans-serif}}
 .meta{{font:12px system-ui,sans-serif;color:var(--gold);letter-spacing:.04em}}
+.st{{align-self:flex-start;font:12px/1 system-ui,sans-serif;padding:5px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}}
+.st-approved{{background:#E7F3EA;border-color:#B9DCC2;color:#1F5A2E}}
+.st-changed{{background:#FDECEA;border-color:#F2BDB6;color:#8A2318}}
+.st-waiting{{background:#FBF4E4;border-color:#EBD9AE;color:#6B4E12}}
+@media (prefers-color-scheme:dark){{.st-approved{{background:#183022;border-color:#2C5A3B;color:#BFE6CB}}.st-changed{{background:#3A1A16;border-color:#6E2E26;color:#F6C9C2}}.st-waiting{{background:#2E2513;border-color:#5A4720;color:#F0DDB0}}}}
 .t{{font-size:1.1rem;font-weight:700;line-height:1.35}} .l{{color:var(--muted);font-size:.9rem}}
 </style></head><body>
-<header><h1>🔥 Hearth Wisdom</h1><p>디자인 미리보기 · {html.escape(label)} · 글 {len(items)}편</p></header>
+<header><h1>🔥 Hearth Wisdom</h1><p>디자인 미리보기 · {html.escape(label)} · 글 {len(items)}편 · {html.escape(summary)}</p></header>
 <main>
 {cards}
 </main></body></html>

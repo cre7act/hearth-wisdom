@@ -6,6 +6,8 @@ Fails (exit 1) when a page has:
   - no <meta name="description">, or the same description as another page
     (a copied description shows the wrong summary when the link is shared)
   - an <img> without alt text, or an image file that does not exist
+  - an approved article whose words or pictures changed after approval
+    (articles/status.json, tools/approval.py) — it needs Soon's confirmation again
 Warns (no failure) when a page has no illustration yet.
 """
 import re
@@ -14,6 +16,9 @@ from collections import defaultdict
 from pathlib import Path
 
 from bs4 import BeautifulSoup
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from approval import load as load_status, state as approval_state  # noqa: E402
 
 src = Path(sys.argv[1] if len(sys.argv) > 1 else "articles")
 errors, warnings = [], []
@@ -43,6 +48,12 @@ for page in sorted(src.glob("*.html")):
         s = img.get("src", "")
         if s and not s.startswith(("http:", "https:", "data:")) and not (src / s).exists():
             errors.append(f"{name}: image file not found: {s}")
+
+status = load_status(src)
+for page in sorted(src.glob("*.html")):
+    code, label = approval_state(src, page.name, status)
+    if code == "changed":
+        errors.append(f"{page.name}: {label} — 리모컨에서 다시 확인받은 뒤 tools/approval.py --stamp")
 
 for desc, pages in seen.items():
     if len(pages) > 1:
