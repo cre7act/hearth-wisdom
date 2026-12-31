@@ -1,0 +1,54 @@
+{
+  "_note": "리모컨 「Hearth Wisdom 발행 승인」 카드의 결정을 옮긴 표. approved = Soon이 Go/컨펌한 글, waiting = 리모컨에 확인 요청이 열려 있는 글. 승인은 tools/approval.py --stamp 로만 기록합니다.",
+  "articles": {
+    "02-borrower-en.html": {
+      "state": "waiting",
+      "decision": "seedtime-publish-1 d6 (Go)"
+    },
+    "04-weight-en.html": {
+      "state": "waiting",
+      "decision": "seedtime-publish-1 d11 (Go)"
+    },
+    "05-faithful-ko.html": {
+      "state": "waiting",
+      "decision": "seedtime-publish-1 d12 (컨펌)"
+    },
+    "06-fear-ko.html": {
+      "state": "waiting",
+      "decision": "seedtime-publish-1 d13 (컨펌)"
+    },
+    "07-gifts-ko.html": {
+      "state": "waiting",
+      "decision": "seedtime-publish-1 d14 (컨펌)"
+    },
+    "08-lament-ko.html": {
+      "state": "waiting",
+      "decision": "seedtime-publish-1 d-08ko (컨펌)"
+    },
+    "03-serve-en.html": {
+      "state": "approved",
+      "kind": "Go",
+      "at": "2026-12-07",
+      "decision": "seedtime-publish-1 d1",
+      "body_sha256": "7e574d4c62d41e5f4bec82855365be50111b894da5d3f40ec30cc69da79be73a"
+    },
+    "04-weight-ko.html": {
+      "state": "approved",
+      "kind": "컨펌",
+      "at": "2026-12-07",
+      "decision": "seedtime-publish-1 d2",
+      "body_sha256": "ba0088c50f45aca97dbe943a738bfad48d8d111428d194fd77b8b79dfb304a19"
+    },
+    "01-talents-en.html": {
+      "state": "approved",
+      "kind": "Go",
+      "at": "2026-12-23",
+      "decision": "seedtime-publish-1 d5",
+      "body_sha256": "2d51169465b957908781c72a79666d8c6e59c725ea6312e95cd1974b48e7d8a0"
+    },
+    "02-borrower-ko.html": {
+      "state": "waiting",
+      "decision": "seedtime-publish-1 d-02ko (컨펌)"
+    }
+  }
+}

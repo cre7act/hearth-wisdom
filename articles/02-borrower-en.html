@@ -244,6 +244,10 @@ h2 {
   .history { border-radius: 10px; }
 }
 
+.illust { margin: 2.2rem 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.illust img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--border); background: #fff; }
+.illust figcaption { font-size: 0.8rem; font-style: italic; line-height: 1.55; color: var(--fg-muted); text-align: center; padding: 0 0.5rem; }
+
 /* ==========================================================
    Layout v2 — reference: news-magazine article (dark hero band,
    centered headline, hero image over the band edge, narrow reading
@@ -360,6 +364,66 @@ h2::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radi
   .site-header .logo-text span { display: none; }
 }
 
+
+/* ==========================================================
+   Type v3 — big, calm reading (reference: news article body)
+   one centered column ~800px · body 18px phone / 20px desktop
+   line 1.9–2.0 · captions 15–16px grey · nothing under 13px
+   ========================================================== */
+:root { --read-w: 800px; --wide-w: 900px; }
+body { font-size: 1.125rem; }
+.body-text p { font-size: 1.125rem; line-height: 1.9; margin-bottom: 1.4em; }
+@media (min-width: 768px) { .body-text p { font-size: 1.25rem; line-height: 2; } }
+
+/* headings */
+.hero .art-title { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.22; }
+h2 { font-size: 1.5rem; line-height: 1.4; margin-top: 3.2rem; margin-bottom: 1.1rem; }
+@media (min-width: 768px) { h2 { font-size: 1.75rem; } }
+
+/* small text: 13–14px floor */
+.art-eyebrow, .hero .art-meta, .hero .art-meta span, .tag, .scripture-ref, .defn-label,
+.illust-label, .servant-no, .history-label, .related-label, .related-cat, .lesson-n,
+.series-card .sc-btn, .logo-text span, .site-nav a, .spectrum-label, .spectrum-tag { font-size: 0.875rem; }
+.hero .art-meta span { padding: 4px 12px; }
+
+/* lead + quotes */
+.lead-box { font-size: 1.125rem; line-height: 1.85; padding: 1.3rem 1.5rem; }
+.scripture .scripture-text, .closing-scripture .scripture-text { font-size: 1.375rem; line-height: 1.75; }
+@media (min-width: 768px) { .lead-box { font-size: 1.1875rem; } .scripture .scripture-text, .closing-scripture .scripture-text { font-size: 1.5rem; } }
+
+/* components: 17px body, 18px titles */
+.defn-row, .servant-body p, .servant-result, .servant-change, .lesson-text, .history-item,
+.reflection-q, .related-name, .illust-desc, .spectrum-desc { font-size: 1.0625rem; line-height: 1.75; }
+.servant-name, .lesson-title, .reflection-title { font-size: 1.125rem; }
+.series-card .sc-text b { font-size: 1.125rem; }
+.series-card .sc-text span { font-size: 0.9375rem; }
+
+/* captions + footer: grey, 15–16px, like the reference */
+.illust figcaption, .hero-figure figcaption { font-size: 0.9375rem; line-height: 1.6; color: var(--fg-muted); }
+@media (min-width: 768px) { .illust figcaption, .hero-figure figcaption { font-size: 1rem; } }
+.disclaimer { font-size: 0.875rem; line-height: 1.7; }
+.logo-text { font-size: 1.0625rem; }
+
+/* closing questions: bigger, numbered, nothing else around them (11-30) */
+.reflection { counter-reset: q; padding-block: 0.6rem; }
+.reflection .reflection-q { counter-increment: q; font-family: var(--ff-serif); font-size: 1.1875rem; line-height: 1.7; padding-block: 1.1rem; }
+.reflection .reflection-q::before { content: counter(q); font-family: var(--ff-sans, system-ui), sans-serif; font-size: 0.875rem; font-weight: 700; color: var(--gold); }
+@media (min-width: 768px) { .reflection .reflection-q { font-size: 1.3125rem; } }
+
+/* Korean line breaks by word, card heads wrap on phones (12-01) */
+html[lang="ko"] body { word-break: keep-all; overflow-wrap: anywhere; }
+.servant-head { flex-wrap: wrap; row-gap: 0.4rem; }
+.servant-name { min-width: 8em; }
+@media (max-width: 520px) { .servant-change { flex-shrink: 1; } }
+
+/* White v4 (12-02): white page and white top band in light mode — no cream or brown backgrounds */
+:root { --bg: #FFFFFF; --bg-scripture: #F7F7F5; --gold-pale: #F7F7F5; --border: #E8E6E1; --tag-bg: #F3F3F1;
+  --hero-bg: #FFFFFF; --hero-fg: #1A1208; --hero-sub: #7A6648; --chip-bg: #F7F7F5; --hero-accent: #B8860B; --hero-line: #E8E6E1; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --hero-accent: #D4A843; --hero-line: rgba(243,236,221,0.14); --chip-bg: rgba(243,236,221,0.08); } }
+:root[data-theme="dark"] { --hero-accent: #D4A843; --hero-line: rgba(243,236,221,0.14); --chip-bg: rgba(243,236,221,0.08); }
+.site-header { border-bottom-color: var(--hero-line); }
+.hero .art-eyebrow, .hero .art-title em { color: var(--hero-accent); }
+.hero .art-meta span { border-color: var(--hero-line); }
 </style>
 </head>
 <body>
@@ -392,11 +456,10 @@ h2::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radi
       <span>✝ Proverbs 22:7</span>
     </div>
   </div>
-  <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">Illustration ①</span>
-      <span class="illust-desc">An ancient scene: a borrower bowing before the lender's ledger — the weight of obligation, drawn with quiet dignity</span>
-    </div>
+  <figure class="hero-figure">
+      <img src="img/02-1.webp" width="1360" height="712" alt="An ancient scene: a borrower standing with head bowed before the lender writing in his ledger" fetchpriority="high">
+      <figcaption>The moment your name goes into the ledger, part of your choices goes with it</figcaption>
+    </figure>
 </section>
 
 <article>
@@ -451,11 +514,10 @@ h2::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radi
 
     <p>Solomon wasn't writing a personal finance guide. But his warning lands squarely on that third kind: trading tomorrow's freedom for today's comfort.</p>
 
-    <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">Illustration ②</span>
-      <span class="illust-desc">Three paths: one climbing (productive), one flat (neutral), one spiraling down (consuming)</span>
-    </div>
+    <figure class="illust">
+      <img src="img/02-2.webp" width="1360" height="907" alt="A road splitting three ways: uphill, level, and a path spiraling down into a pit" loading="lazy">
+      <figcaption>Same borrowing, three very different roads</figcaption>
+    </figure>
 
     <h2>Three lessons — then and now</h2>
 
@@ -483,33 +545,18 @@ h2::before { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radi
       </div>
     </div>
 
-    <div class="illust-slot">
-      <span class="illust-icon">🖼</span>
-      <span class="illust-label">Illustration ③</span>
-      <span class="illust-desc">A timeline from 1920s margin buying to the 2008 housing crash — what happens when a whole society forgets Proverbs 22:7</span>
-    </div>
+    <figure class="illust">
+      <img src="img/02-3.webp" width="1360" height="463" alt="A 1920s Wall Street ticker tape unspooling all the way to a 2008 foreclosure sign" loading="lazy">
+      <figcaption>From 1929 margin buying to 2008 foreclosures — when debt piles up everywhere at once, a whole economy gets tied down</figcaption>
+    </figure>
 
-    <h2>Echoes through history, seen from the time machine</h2>
 
-    <div class="history">
-      <div class="history-label">⏳ When the world forgot Proverbs 22:7</div>
-      <div class="history-item"><span><strong>The 1920s: buying stocks on margin.</strong> Before the 1929 crash, ordinary Americans borrowed as much as 90% of the price of the stocks they bought. When prices dipped, lenders called in their loans. Forced selling led to more selling. The crash that followed wiped out not only speculators but whole banks, and the savings of people who had never borrowed a cent.</span></div>
-      <div class="history-item"><span><strong>2008: the mortgage chain reaction.</strong> When U.S. home prices started to fall, millions of families discovered they owed more than their homes were worth. They couldn't sell, refinance, or move for a better job. The debt didn't just take their money. It held them in place at the worst possible moment.</span></div>
-    </div>
-
-    <h2>The question this leaves us with</h2>
-
-    <p>Debt isn't evil in itself. But it's always a trade: resources now for obligations later. And often what you give up is more than money.</p>
-
-    <p><strong>You give up some of your freedom to choose.</strong></p>
-
-    <p>The ancient warning isn't "never borrow." It's "know what you're stepping into." Whether that's worth it depends on one thing: is the life this debt builds the life you actually want?</p>
+    <h2>Questions this leaves us with</h2>
 
     <div class="reflection">
-      <div class="reflection-title">🕰 Questions to sit with</div>
-      <div class="reflection-q">Is there a debt in your life quietly narrowing your options — a job you can't leave, a step you can't take?</div>
-      <div class="reflection-q">The last time you borrowed, did you think about the relationship it created, or only the monthly payment?</div>
-      <div class="reflection-q">What would change if you judged money decisions by the choices they keep open, not just the interest rate?</div>
+      <div class="reflection-q">Is there a debt quietly narrowing your choices right now?</div>
+      <div class="reflection-q">The last time you borrowed, did you think about more than the monthly payment?</div>
+      <div class="reflection-q">What changes if you judge a loan by the choices it leaves you, not the rate?</div>
     </div>
 
     <div class="closing-scripture">

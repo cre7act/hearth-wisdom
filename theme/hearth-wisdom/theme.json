@@ -4,8 +4,8 @@
 	"settings": {
 		"appearanceTools": true,
 		"layout": {
-			"contentSize": "620px",
-			"wideSize": "780px"
+			"contentSize": "800px",
+			"wideSize": "900px"
 		},
 		"color": {
 			"defaultPalette": false,
@@ -14,7 +14,7 @@
 				{
 					"slug": "bg",
 					"name": "Paper",
-					"color": "#FDFAF5"
+					"color": "#FFFFFF"
 				},
 				{
 					"slug": "bg-card",
@@ -24,7 +24,7 @@
 				{
 					"slug": "bg-scripture",
 					"name": "Scripture",
-					"color": "#F5EFE2"
+					"color": "#F7F7F5"
 				},
 				{
 					"slug": "bg-dark",
@@ -49,7 +49,7 @@
 				{
 					"slug": "border",
 					"name": "Line",
-					"color": "#E0D4BC"
+					"color": "#E8E6E1"
 				},
 				{
 					"slug": "gold",
@@ -64,7 +64,7 @@
 				{
 					"slug": "gold-pale",
 					"name": "Lamp Pale",
-					"color": "#FAF2DC"
+					"color": "#F7F7F5"
 				},
 				{
 					"slug": "green",

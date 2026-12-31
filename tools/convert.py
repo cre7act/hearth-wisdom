@@ -111,7 +111,8 @@ for page in sorted(src.glob("*-en.html")):
             blocks.append(history(text(el.select_one(".history-label")),
                                   [inner(i.select_one("span") or i) for i in el.select(".history-item")]))
         elif "reflection" in cls:
-            blocks.append(reflection(text(el.select_one(".reflection-title")),
+            t = el.select_one(".reflection-title")
+            blocks.append(reflection(text(t) if t else "",
                                      [inner(q) for q in el.select(".reflection-q")]))
         elif "related" in cls:
             blocks.append(related(text(el.select_one(".related-label")),

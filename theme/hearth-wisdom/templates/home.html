@@ -1,0 +1,57 @@
+<!-- wp:template-part {"slug":"header","area":"header"} /-->
+
+<!-- wp:group {"tagName":"header","align":"full","className":"hw-hero hw-home-hero","layout":{"type":"constrained"}} -->
+<header class="wp-block-group alignfull hw-hero hw-home-hero">
+	<!-- wp:group {"className":"hw-hero-inner","layout":{"type":"constrained"}} -->
+	<div class="wp-block-group hw-hero-inner">
+		<!-- wp:paragraph {"className":"hw-home-eyebrow"} -->
+		<p class="hw-home-eyebrow">The series</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:site-title {"level":1,"isLink":false,"className":"hw-title"} /-->
+		<!-- wp:site-tagline {"className":"hw-home-tagline"} /-->
+		<!-- wp:paragraph {"className":"hw-home-how"} -->
+		<p class="hw-home-how">One passage, one real-life example, three plain questions. Read in order, or start where it hurts.</p>
+		<!-- /wp:paragraph -->
+	</div>
+	<!-- /wp:group -->
+</header>
+<!-- /wp:group -->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"1rem","bottom":"3rem"}}},"layout":{"type":"constrained"}} -->
+<main class="wp-block-group" style="padding-top:1rem;padding-bottom:3rem">
+	<!-- wp:query {"queryId":1,"query":{"perPage":24,"pages":0,"offset":0,"postType":"post","order":"asc","orderBy":"date","inherit":false},"className":"hw-series"} -->
+	<div class="wp-block-query hw-series">
+		<!-- wp:post-template {"className":"hw-series-list"} -->
+			<!-- wp:group {"className":"hw-series-item","layout":{"type":"default"}} -->
+			<div class="wp-block-group hw-series-item">
+				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","className":"hw-series-thumb"} /-->
+				<!-- wp:group {"className":"hw-series-text","layout":{"type":"default"}} -->
+				<div class="wp-block-group hw-series-text">
+					<!-- wp:post-terms {"term":"category","className":"hw-series-cat"} /-->
+					<!-- wp:post-title {"level":2,"isLink":true,"className":"hw-series-title"} /-->
+					<!-- wp:post-excerpt {"excerptLength":28,"className":"hw-series-excerpt"} /-->
+					<!-- wp:group {"className":"hw-series-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
+					<div class="wp-block-group hw-series-meta">
+						<!-- wp:post-date /-->
+						<!-- wp:post-time-to-read /-->
+					</div>
+					<!-- /wp:group -->
+				</div>
+				<!-- /wp:group -->
+			</div>
+			<!-- /wp:group -->
+		<!-- /wp:post-template -->
+
+		<!-- wp:query-no-results -->
+			<!-- wp:paragraph -->
+			<p>The first article is on its way.</p>
+			<!-- /wp:paragraph -->
+		<!-- /wp:query-no-results -->
+	</div>
+	<!-- /wp:query -->
+
+	<!-- wp:pattern {"slug":"hearth-wisdom/disclaimer"} /-->
+</main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","area":"footer"} /-->
