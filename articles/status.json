@@ -45,6 +45,10 @@
       "at": "2026-12-23",
       "decision": "seedtime-publish-1 d5",
       "body_sha256": "2d51169465b957908781c72a79666d8c6e59c725ea6312e95cd1974b48e7d8a0"
+    },
+    "02-borrower-ko.html": {
+      "state": "waiting",
+      "decision": "seedtime-publish-1 d-02ko (컨펌)"
     }
   }
 }
